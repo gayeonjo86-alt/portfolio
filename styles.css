@@ -558,3 +558,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     transition: none;
   }
 }
+
+/* Uniform thumbnails: every project sits in the same 4:3 frame, same canvas, same inset; nothing is cropped. */
+.work-picture, .work-item:nth-child(even) .work-picture { position: relative; aspect-ratio: 4 / 3; height: auto; overflow: hidden; background: #f1f1ef; }
+.work-picture img,
+.work-picture--t-membership img, .work-picture--limen img, .work-picture--freitag img, .work-picture--typography-essay img {
+  position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; object-position: center;
+}
