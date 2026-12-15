@@ -590,6 +590,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .work-picture--rhythm img { -webkit-mask-image: linear-gradient(transparent 12.5%, #000 17%, #000 83%, transparent 87.5%); mask-image: linear-gradient(transparent 12.5%, #000 17%, #000 83%, transparent 87.5%); }
 .work-picture--typography-essay img { object-fit: cover; }
 /* T Membership: brand logo in the open space to the right of the photo. */
-.work-picture--t-membership::before { display: block; content: ""; position: absolute; inset: auto; z-index: 1; left: 64%; top: 50%; width: 31%; aspect-ratio: 736 / 110; transform: translateY(-50%); background: url(assets/t-membership-logo.png) center / contain no-repeat; filter: none; }
+.work-picture--t-membership::before { display: block; content: ""; position: absolute; inset: auto; z-index: 1; left: 75%; top: 50%; width: 34%; aspect-ratio: 736 / 110; transform: translate(-50%, -50%); background: url(assets/t-membership-logo.png) center / contain no-repeat; filter: none; }
 .work-picture--freitag img { object-fit: cover; }
 .work-picture--freitag::before, .work-picture--freitag::after { display: none; }
