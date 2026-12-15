@@ -593,3 +593,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .work-picture--t-membership::before { display: block; content: ""; position: absolute; inset: auto; z-index: 1; left: 75%; top: 50%; width: 34%; aspect-ratio: 736 / 110; transform: translate(-50%, -50%); background: url(assets/t-membership-logo.png) center / contain no-repeat; filter: none; }
 .work-picture--freitag img { object-fit: cover; }
 .work-picture--freitag::before, .work-picture--freitag::after { display: none; }
+.work-picture--rhythm img { object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+.work-picture--rhythm::before, .work-picture--rhythm::after { display: none; }
