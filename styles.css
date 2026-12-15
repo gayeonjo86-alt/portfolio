@@ -591,3 +591,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .work-picture--typography-essay img { object-fit: cover; }
 /* T Membership: brand logo in the open space to the right of the photo. */
 .work-picture--t-membership::before { display: block; content: ""; position: absolute; inset: auto; z-index: 1; left: 64%; top: 50%; width: 31%; aspect-ratio: 736 / 110; transform: translateY(-50%); background: url(assets/t-membership-logo.png) center / contain no-repeat; filter: none; }
+.work-picture--freitag img { object-fit: cover; }
+.work-picture--freitag::before, .work-picture--freitag::after { display: none; }
