@@ -559,9 +559,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   }
 }
 
-/* Uniform thumbnails: every project sits in the same 4:3 frame, same canvas, same inset; nothing is cropped. */
-.work-picture, .work-item:nth-child(even) .work-picture { position: relative; aspect-ratio: 4 / 3; height: auto; overflow: hidden; background: #f1f1ef; }
+/* Uniform thumbnails: every project fills the same 4:3 frame edge to edge. The whole image stays visible;
+   any leftover space is filled with a soft blurred extension of the same image, so no empty box shows. */
+.work-picture, .work-item:nth-child(even) .work-picture { position: relative; aspect-ratio: 4 / 3; height: auto; overflow: hidden; background: transparent; isolation: isolate; }
+.work-picture::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: var(--bg, none) center / cover no-repeat; filter: blur(36px) saturate(1.05); }
 .work-picture img,
-.work-picture--t-membership img, .work-picture--limen img, .work-picture--freitag img, .work-picture--typography-essay img {
-  position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; object-position: center;
+.work-picture--t-membership img, .work-picture--limen img, .work-picture--freitag img, .work-picture--typography-essay img,
+.work-picture--feel-free img, .work-picture--today-house img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; mix-blend-mode: normal;
 }
+.work-picture--limen img { object-fit: cover; }
+.work-picture--rhythm img { inset: 4%; width: 92%; height: 92%; }
+.work-picture--today-house img { object-fit: cover; }
+.work-picture--typography-essay { background: linear-gradient(#141414, #101011 50%, #0b0c0e); }
+.work-picture--typography-essay img { clip-path: inset(.6% 2.4% .6% 2.4%); }
+/* Seamless edge extension: stretch the image's own outermost pixels into the leftover space. */
+.work-picture--t-membership::before, .work-picture--t-membership::after,
+.work-picture--freitag::before, .work-picture--freitag::after { content: ""; position: absolute; z-index: -1; filter: blur(6px); background-image: var(--bg); background-repeat: no-repeat; }
+.work-picture--t-membership::before { inset: -4% 50% -4% -4%; background-position: left center; background-size: 6000% 100%; }
+.work-picture--t-membership::after  { inset: -4% -4% -4% 50%; background-position: right center; background-size: 6000% 100%; }
+.work-picture--freitag::before { inset: -4% -4% 50% -4%; background-position: center top; background-size: 100% 6000%; }
+.work-picture--freitag::after  { inset: 50% -4% -4% -4%; background-position: center bottom; background-size: 100% 6000%; }
