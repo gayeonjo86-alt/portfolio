@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UI/UX와 그래픽을 다루는 디자이너 조가연의 포트폴리오와 프로필.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cho Gayeon · Portfolio">
+  <meta property="og:description" content="조가연의 디자인 포트폴리오">
+  <meta property="og:url" content="https://stellar-lollipop-5361bf.netlify.app/">
+  <meta property="og:image" content="https://stellar-lollipop-5361bf.netlify.app/assets/cover-preview.png">
+  <meta property="og:image:width" content="1840">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="Portfolio 표지, Cho Gayeon">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Cho Gayeon · Portfolio</title>
+  <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=about-motion">
+  <script src="works.js?v=about-motion" defer></script>
+</head>
+<body>
+  <div class="portfolio-intro" aria-hidden="true" hidden>
+    <div class="portfolio-intro-panel">
+      <div class="portfolio-intro-center">
+        <div class="portfolio-intro-mark">
+          <span>(</span>
+          <div class="portfolio-intro-glyphs">
+            <span>•</span><span>–</span><span>○</span><span>•</span>
+          </div>
+          <span>)</span>
+        </div>
+        <p class="portfolio-intro-percent">0%</p>
+        <div class="portfolio-intro-progress"><span></span></div>
+      </div>
+    </div>
+    <p class="portfolio-intro-complete">100%</p>
+  </div>
+  <script>
+    // Start before the cover is painted so the reveal never flashes the page.
+    (() => {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (reducedMotion.matches || location.hash || navigation?.type === 'back_forward') return;
+
+      const intro = document.querySelector('.portfolio-intro');
+      const percent = intro.querySelector('.portfolio-intro-percent');
+      const progress = intro.querySelector('.portfolio-intro-progress span');
+      const listeners = new AbortController();
+      const options = { signal: listeners.signal, passive: true };
+      const startedAt = performance.now();
+      const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+      let frame;
+
+      function showProgress(value) {
+        percent.textContent = value + '%';
+        progress.style.transform = 'scaleX(' + value / 100 + ')';
+      }
+
+      function tick(now) {
+        const fraction = 1 - Math.exp(-Math.max(0, now - startedAt) / 580);
+        showProgress(Math.min(92, Math.floor(fraction * 100)));
+        frame = requestAnimationFrame(tick);
+      }
+
+      function dismiss() {
+        intro.hidden = true;
+        cancelAnimationFrame(frame);
+        listeners.abort();
+      }
+
+      for (const eventName of ['pointerdown', 'wheel', 'scroll', 'keydown', 'focusin', 'pagehide']) {
+        window.addEventListener(eventName, dismiss, options);
+      }
+      reducedMotion.addEventListener('change', dismiss, options);
+
+      document.documentElement.classList.add('has-portfolio-intro');
+      intro.hidden = false;
+      frame = requestAnimationFrame(tick);
+      const coverFont = document.fonts?.load('200 1em Pretendard').catch(() => {});
+      Promise.race([Promise.all([delay(920), coverFont]), delay(1350)]).then(async () => {
+        if (intro.hidden) return;
+        cancelAnimationFrame(frame);
+        showProgress(100);
+        await delay(90);
+        if (intro.hidden) return;
+        intro.classList.add('is-revealing');
+        await delay(540);
+        dismiss();
+      });
+    })();
+  </script>
+  <a class="skip-link" href="#profile">프로필로 바로 이동</a>
+  <header class="site-header" aria-label="주요 메뉴">
+    <nav class="site-links" aria-label="포트폴리오 내비게이션">
+      <a href="#profile">About</a><a href="#works">Work</a><a href="mailto:yelloww1114@naver.com">Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기"><span></span><span></span></button>
+    <nav id="site-menu" class="site-menu" aria-label="모바일 메뉴" hidden>
+      <a href="#profile">About</a><a href="#works">Work</a><a href="mailto:yelloww1114@naver.com">Contact</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="cover grid" aria-labelledby="cover-title">
+      <p class="cover-discipline cover-discipline--first" lang="en">UI/UX Design</p>
+      <p class="cover-discipline cover-discipline--middle" lang="en">Graphic Design</p>
+      <p class="cover-discipline cover-discipline--last" lang="en">Artwork &amp; Goods</p>
+      <p class="cover-author" lang="en"><span>by</span> CHO GAYEON</p>
+      <h1 id="cover-title" class="cover-title" lang="en"><span>(Portfolio)</span></h1>
+    </section>
+
+    <section class="profile" id="profile" aria-labelledby="profile-title" tabindex="-1">
+      <div class="profile-top grid">
+        <div class="profile-identity">
+          <h2 id="profile-title" lang="en">CHO GAYEON</h2>
+          <p lang="en">Digital designer<br>UI/UX · Graphic Design</p>
+        </div>
+        <img class="profile-portrait right-rail" src="assets/student_chogayeon.webp" width="600" height="750" alt="디자이너 조가연의 흑백 프로필 사진" decoding="async">
+        <section class="profile-contact right-rail" aria-labelledby="contact-title">
+          <h3 id="contact-title" lang="en"><span class="section-number">(01)</span> Contact</h3>
+          <a href="mailto:yelloww1114@naver.com">yelloww1114@naver.com</a>
+        </section>
+      </div>
+
+      <div class="profile-details">
+        <section class="profile-group grid" aria-labelledby="education-title">
+          <h3 id="education-title" class="group-title" lang="en"><span class="section-number">(02)</span> Education</h3>
+          <p class="group-copy">계원예술대학교<br>디지털미디어디자인과 졸업</p>
+          <p class="group-category right-rail" lang="en">[ Digital Media Design ]</p>
+        </section>
+
+        <section class="projects-group" aria-labelledby="projects-title">
+          <h3 id="projects-title" class="group-title" lang="en"><span class="section-number">(03)</span> Projects</h3>
+          <dl class="project-list" lang="en">
+            <div class="project grid"><dt>Edvard Munch</dt><dd class="right-rail">[ Web Design ]</dd></div>
+            <div class="project grid"><dt>ICON REDESIGN</dt><dd class="right-rail">[ Icon Design ]</dd></div>
+            <div class="project grid"><dt>TYPO GRAPHY ESSAY</dt><dd class="right-rail">[ Typography ]</dd></div>
+            <div class="project grid"><dt>T Membership</dt><dd class="right-rail">[ UI/UX Design ]</dd></div>
+            <div class="project grid"><dt>RHYTHM</dt><dd class="right-rail">[ Interaction Design ]</dd></div>
+            <div class="project grid"><dt>LiMEN</dt><dd class="right-rail">[ Web Design ]</dd></div>
+            <div class="project grid"><dt>FREITAG</dt><dd class="right-rail">[ Campaign ]</dd></div>
+          </dl>
+        </section>
+
+        <section class="profile-group grid" aria-labelledby="tools-title">
+          <h3 id="tools-title" class="group-title" lang="en"><span class="section-number">(04)</span> Tools</h3>
+          <p class="group-copy" lang="en">Figma · Illustrator · Photoshop<br>CapCut · Midjourney</p>
+        </section>
+      </div>
+    </section>
+    <section class="works" id="works" aria-labelledby="works-heading">
+      <header class="works-heading grid">
+        <h2 id="works-heading">Selected<br><span>works</span></h2>
+        <p class="works-intro">UI/UX · GRAPHIC DESIGN<br>CHO GAYEON</p>
+      </header>
+      <div class="work-list">
+        <article class="work-item" id="work-edvard-munch">
+          <button class="work-card" type="button" aria-label="Edvard Munch 이미지 크게 보기">
+            <span class="work-picture work-picture--feel-free"><img src="assets/munch-hd.png" alt="Edvard Munch 웹 디자인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">Edvard Munch</span><span class="work-category">Web Design</span></span>
+          </button>
+        </article>
+        <article class="work-item" id="work-today-house">
+          <button class="work-card" type="button" aria-label="ICON REDESIGN 이미지 크게 보기">
+            <span class="work-picture work-picture--today-house"><img src="assets/today-house-mockup.png" alt="오늘의집 아이콘 리디자인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">ICON REDESIGN</span><span class="work-category">Icon Design</span></span>
+          </button>
+        </article>
+        <article class="work-item" id="work-typography-essay">
+          <button class="work-card" type="button" aria-label="TYPO GRAPHY ESSAY 이미지 크게 보기">
+            <span class="work-picture work-picture--typography-essay"><img src="assets/typography-hd.png" alt="타이포그래피 에세이 포스터" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">TYPO GRAPHY ESSAY</span><span class="work-category">Typography</span></span>
+          </button>
+        </article>
+        <article class="work-item" id="work-t-membership">
+          <a class="work-card" href="t-membership.html" aria-label="T Membership 프로젝트 보기">
+            <span class="work-picture work-picture--t-membership"><img src="assets/t-membership-new.png" alt="T Membership 앱 디자인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">T Membership</span><span class="work-category">UI/UX Design</span></span>
+          </a>
+        </article>
+        <article class="work-item" id="work-rhythm">
+          <a class="work-card" href="rhythm.html" aria-label="RHYTHM 프로젝트 보기">
+            <span class="work-picture work-picture--rhythm"><img src="assets/rhythm-transparent.png" alt="RHYTHM 앱 인터랙션 디자인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">RHYTHM</span><span class="work-category">Interaction Design</span></span>
+          </a>
+        </article>
+        <article class="work-item" id="work-limen">
+          <button class="work-card" type="button" aria-label="LiMEN 이미지 크게 보기">
+            <span class="work-picture work-picture--limen"><img src="assets/limen.png" alt="LiMEN 웹 디자인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">LiMEN</span><span class="work-category">Web Design</span></span>
+          </button>
+        </article>
+        <article class="work-item" id="work-freitag">
+          <button class="work-card" type="button" aria-label="FREITAG 이미지 크게 보기">
+            <span class="work-picture work-picture--freitag"><img src="assets/freitag-campaign.png" alt="FREITAG 캠페인" loading="lazy" decoding="async"></span>
+            <span class="work-caption"><span class="work-name">FREITAG</span><span class="work-category">Campaign</span></span>
+          </button>
+        </article>
+      </div>
+      <footer class="works-footer" lang="en" aria-labelledby="footer-contact-title">
+        <div class="works-footer-inner">
+          <h2 class="works-footer-title" id="footer-contact-title">Contact.</h2>
+          <p class="works-footer-thanks">Thank you for taking the time<br>to explore my work.</p>
+          <div class="works-footer-main">
+            <div class="works-footer-identity">
+              <p>DIGITAL DESIGNER</p>
+              <p class="works-footer-name">CHO GAYEON</p>
+            </div>
+            <div class="works-footer-links">
+              <a href="mailto:yelloww1114@naver.com">yelloww1114@naver.com <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/joiejo.zip/">Instagram <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="works-footer-bottom">
+            <p>DESIGN PORTFOLIO</p>
+            <p>SEOUL, KR</p>
+            <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+    </section>
+    <dialog class="work-viewer" aria-labelledby="work-viewer-title">
+      <div class="viewer-top"><h2 id="work-viewer-title"></h2><button class="viewer-close" type="button" aria-label="닫기">닫기</button></div>
+      <div class="viewer-image"><img src="assets/t-membership-new.png" alt=""></div>
+      <p class="viewer-caption"></p>
+    </dialog>
+  </main>
+</body>
+</html>
