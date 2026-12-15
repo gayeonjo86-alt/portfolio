@@ -589,3 +589,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .work-picture--rhythm::after  { inset: 50% -6% -6% -6%; background-position: center bottom; background-size: 100% 700%; }
 .work-picture--rhythm img { -webkit-mask-image: linear-gradient(transparent 12.5%, #000 17%, #000 83%, transparent 87.5%); mask-image: linear-gradient(transparent 12.5%, #000 17%, #000 83%, transparent 87.5%); }
 .work-picture--typography-essay img { object-fit: cover; }
+/* T Membership: brand logo in the open space to the right of the photo. */
+.work-picture--t-membership::before { display: block; content: ""; position: absolute; inset: auto; z-index: 1; left: 64%; top: 50%; width: 31%; aspect-ratio: 736 / 110; transform: translateY(-50%); background: url(assets/t-membership-logo.png) center / contain no-repeat; filter: none; }
