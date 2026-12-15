@@ -580,3 +580,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .work-picture--t-membership::after  { inset: -4% -4% -4% 50%; background-position: right center; background-size: 6000% 100%; }
 .work-picture--freitag::before { inset: -4% -4% 50% -4%; background-position: center top; background-size: 100% 6000%; }
 .work-picture--freitag::after  { inset: 50% -4% -4% -4%; background-position: center bottom; background-size: 100% 6000%; }
+/* T Membership: anchor the photo to the left so the arm runs naturally off the frame edge; extend only the clean right-hand background. */
+.work-picture--t-membership img { object-position: left bottom; }
+.work-picture--t-membership::before { display: none; }
+.work-picture--t-membership::after { inset: -4% -4% -4% 40%; }
