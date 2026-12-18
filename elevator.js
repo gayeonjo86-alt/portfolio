@@ -125,18 +125,4 @@
     });
   }
 
-  /* ---------- Contact: type "Contact" inside the bracket when it comes into view ---------- */
-  const ct = document.querySelector('.contact-typed');
-  if (ct && !reduce && 'IntersectionObserver' in window) {
-    const word = ct.textContent; ct.textContent = '';
-    const cur = document.createElement('span'); cur.className = 'type-cursor'; ct.after(cur);
-    const io2 = new IntersectionObserver(async entries => {
-      if (!entries[0].isIntersecting) return;
-      io2.disconnect();
-      await wait(700);
-      for (const ch of word) { ct.textContent += ch; await wait(110 + Math.random() * 90); }
-      cur.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
-    }, { threshold: .5 });
-    io2.observe(ct.closest('.contact'));
-  }
 })();

@@ -1,8 +1,11 @@
 /* Elevator concept: floor bar, typed cover title, About blanks and the numbered work index. */
-@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-200-normal.woff2") format("woff2"); font-weight: 200; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-2199, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-2199, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-2199, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-2199, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2190-2199, U+20AC, U+2122, U+2212, U+2215; }
 
-:root { --floor-bar: 40px; --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; --blank: #0049D1; }
+:root { --floor-bar: 40px; --mono: "Geist Mono", "Pretendard", ui-monospace, SFMono-Regular, Menlo, monospace; --blank: #0049D1; }
 
 /* Floor indicator bar above the navigation. */
 .floor-bar { position: fixed; z-index: 12; inset: 0 0 auto; height: var(--floor-bar); background: #181818; overflow: hidden; }
@@ -82,7 +85,7 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 .contact-center { align-self: center; text-align: center; }
 .contact-title { margin: 0; font-size: min(10vw, 22svh); font-weight: 300; letter-spacing: -.06em; line-height: 1; text-transform: none; white-space: nowrap; }
 .contact-title .type-cursor { background: #f2f2ee; }
-.contact-copy { margin-block-start: 2rem; color: #8a8a86; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: clamp(.9rem, 1.05vw, 1.05rem); font-weight: 400; letter-spacing: -.01em; text-transform: none; }
+.contact-copy { margin-block-start: 2rem; color: #8a8a86; font-size: clamp(.9rem, 1.05vw, 1.05rem); font-weight: 400; letter-spacing: -.01em; text-transform: none; }
 .contact-side { position: absolute; top: 50%; transform: translateY(-50%); }
 .contact-side--left { left: var(--edge); }
 .contact-side--right { right: var(--edge); }
@@ -103,3 +106,10 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 /* These thumbnails show whole, at their own ratio, so devices and lettering are not cropped. */
 .work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot { aspect-ratio: auto; }
 .work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot img { height: auto; }
+
+/* Every English text uses Geist Mono; Korean text stays in Pretendard so its spacing is not monospaced. */
+[lang="en"], [lang="en"] button, .work-board, .contact { font-family: var(--mono-text); }
+.profile-intro, .profile-intro button, .contact-copy, .group-copy:not([lang="en"]) { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+:root { --mono-text: "Geist Mono", "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+.profile-contact a, .group-category, .project-list dd { letter-spacing: -.05em; white-space: nowrap; }
+.profile-contact a { font-size: .92em; }
