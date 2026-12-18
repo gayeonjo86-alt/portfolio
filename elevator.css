@@ -100,3 +100,6 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
   .contact-top-link { justify-self: start; }
   .works-footer.contact { grid-template-rows: auto 1fr auto auto auto; }
 }
+/* These thumbnails show whole, at their own ratio, so devices and lettering are not cropped. */
+.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot { aspect-ratio: auto; }
+.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot img { height: auto; }
