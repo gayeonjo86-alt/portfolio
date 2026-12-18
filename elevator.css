@@ -49,7 +49,7 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 /* Works: two staggered columns of cards, one thumbnail each; grey until hovered. */
 .work-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(.75rem, 1.2vw, 1.25rem); padding-inline: var(--edge); }
 .work-col { display: grid; align-content: start; row-gap: clamp(3rem, 6vw, 6rem); }
-.work-col:nth-child(2) { padding-block-start: clamp(6rem, 14vw, 14rem); }
+.work-col:nth-child(2) { padding-block-start: 0; }
 .work-group { display: block; padding: 0; border: 0; color: var(--ink); background: none; font: inherit; text-align: left; cursor: pointer; text-decoration: none; transition: opacity .45s; }
 .work-group:hover { text-decoration: none; }
 .work-meta { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .9rem 0 .8rem; border-block-start: 1px solid #d9d9d6; font-family: var(--mono); font-size: clamp(.68rem, .8vw, .85rem); font-weight: 500; text-transform: uppercase; letter-spacing: -.02em; color: #9a9a96; transition: color .4s, border-color .4s; }
@@ -117,15 +117,28 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 .work-track { column-gap: clamp(2.5rem, 6vw, 7rem); }
 .work-col { row-gap: 0; }
 .work-cat { white-space: nowrap; }
-.work-group[data-project="typo"]    { width: 86%; margin-inline-start: auto; }
-.work-group[data-project="tmem"]    { width: 78%; margin: clamp(7rem, 13vw, 14rem) 0 0 14%; }
-.work-group[data-project="rhythm"]  { margin-block-start: clamp(4rem, 7vw, 7rem); }
-.work-group[data-project="limen"]   { width: 90%; margin-block-start: clamp(9rem, 17vw, 18rem); }
-.work-group[data-project="freitag"] { width: 82%; margin: clamp(12rem, 22vw, 24rem) 0 0 6%; }
+.work-group[data-project="typo"]    { width: 86%; margin: clamp(10rem, 22vw, 26rem) 0 0 auto; }
+.work-group[data-project="tmem"]    { width: 78%; margin: clamp(18rem, 40vw, 46rem) 0 0 14%; }
+.work-group[data-project="rhythm"]  { margin-block-start: clamp(16rem, 34vw, 40rem); }
+.work-group[data-project="limen"]   { width: 90%; margin-block-start: clamp(20rem, 44vw, 50rem); }
+.work-group[data-project="freitag"] { width: 82%; margin: clamp(17rem, 36vw, 42rem) 0 0 6%; }
 @media (max-width: 780px) {
   .work-col:nth-child(2) { padding-block-start: 0; }
-  .work-group[data-project] { width: 100%; margin: 3rem 0 0; }
+  .work-group[data-project] { width: 100%; margin: 6rem 0 0; }
   .work-group[data-project="tmem"], .work-group[data-project="freitag"] { width: 86%; margin-inline-start: auto; }
   .work-group[data-project="typo"] { width: 88%; }
   .work-group[data-project="icon"] { margin-block-start: 0; }
+}
+
+/* About: scroll-linked reading. Words ink in as the text moves up; the portrait opens; the name tightens. */
+.scroll-word { color: var(--word-off, #d6d6d2); transition: color .25s linear; }
+.scroll-word.is-on { color: var(--word-on, currentColor); }
+.profile-intro-title { --word-on: var(--ink); }
+.profile-intro-copy { --word-on: #6b6b6b; }
+.profile-portrait { clip-path: inset(calc(var(--open, 1) * 0%) 0 calc((1 - var(--open, 1)) * 100%) 0); }
+#profile-title { letter-spacing: calc(-0.01em + (1 - var(--tight, 1)) * .35em); }
+.profile-details .group-title, .project-list .project { transform: translateX(calc((1 - var(--slide, 1)) * -4rem)); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-word { color: inherit; }
+  .profile-portrait, #profile-title, .profile-details .group-title, .project-list .project { clip-path: none; transform: none; }
 }

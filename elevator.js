@@ -125,4 +125,45 @@
     });
   }
 
+
+  /* ---------- About: scroll-linked interactions ---------- */
+  if (!reduce) {
+    const clamp01 = v => Math.min(1, Math.max(0, v));
+    // split the intro text into words; buttons stay whole and count as one word
+    const words = [];
+    document.querySelectorAll('.profile-intro-title, .profile-intro-copy').forEach(block => {
+      [...block.childNodes].forEach(node => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement('span'); w.className = 'scroll-word'; w.textContent = part;
+            frag.append(w); words.push(w);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1 && node.tagName !== 'BR') { node.classList.add('scroll-word'); words.push(node); }
+      });
+    });
+    const portrait = document.querySelector('.profile-portrait');
+    const name = document.getElementById('profile-title');
+    const slides = [...document.querySelectorAll('.profile-details .group-title, .project-list .project')];
+    const progress = (el, start, end) => { const r = el.getBoundingClientRect(); return clamp01((innerHeight * start - r.top) / (innerHeight * (start - end))); };
+    const intro = document.querySelector('.profile-intro');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (intro) {
+        const p = progress(intro, .85, .3);
+        const n = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle('is-on', i < n));
+      }
+      if (portrait) portrait.style.setProperty('--open', progress(portrait, 1, .55).toFixed(3));
+      if (name) name.style.setProperty('--tight', progress(name, 1, .6).toFixed(3));
+      slides.forEach(el => el.style.setProperty('--slide', progress(el, 1, .75).toFixed(3)));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 })();
