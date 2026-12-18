@@ -113,3 +113,19 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 :root { --mono-text: "Geist Mono", "Pretendard", "Apple SD Gothic Neo", sans-serif; }
 .profile-contact a, .group-category, .project-list dd { letter-spacing: -.05em; white-space: nowrap; }
 .profile-contact a { font-size: .92em; }
+/* Irregular breathing room between the project cards. */
+.work-track { column-gap: clamp(2.5rem, 6vw, 7rem); }
+.work-col { row-gap: 0; }
+.work-cat { white-space: nowrap; }
+.work-group[data-project="typo"]    { width: 86%; margin-inline-start: auto; }
+.work-group[data-project="tmem"]    { width: 78%; margin: clamp(7rem, 13vw, 14rem) 0 0 14%; }
+.work-group[data-project="rhythm"]  { margin-block-start: clamp(4rem, 7vw, 7rem); }
+.work-group[data-project="limen"]   { width: 90%; margin-block-start: clamp(9rem, 17vw, 18rem); }
+.work-group[data-project="freitag"] { width: 82%; margin: clamp(12rem, 22vw, 24rem) 0 0 6%; }
+@media (max-width: 780px) {
+  .work-col:nth-child(2) { padding-block-start: 0; }
+  .work-group[data-project] { width: 100%; margin: 3rem 0 0; }
+  .work-group[data-project="tmem"], .work-group[data-project="freitag"] { width: 86%; margin-inline-start: auto; }
+  .work-group[data-project="typo"] { width: 88%; }
+  .work-group[data-project="icon"] { margin-block-start: 0; }
+}
