@@ -109,25 +109,41 @@
     io.observe(introBox);
   }
 
-  /* ---------- Works: hovering a project opens its images in the following cells ---------- */
-  const index = document.querySelector('.work-index');
-  if (index) {
-    const set = id => {
-      index.querySelectorAll('[data-active]').forEach(n => n.removeAttribute('data-active'));
-      if (!id) { index.removeAttribute('data-active'); note = ''; return draw(); }
-      index.dataset.active = id;
-      index.querySelectorAll('.work-entry[data-project="' + id + '"], .work-extra[data-for="' + id + '"]').forEach(n => n.dataset.active = '');
-      const entry = index.querySelector('.work-entry[data-project="' + id + '"] .work-entry-label');
-      note = entry ? entry.innerText.replace('■', '').split('\n')[0].trim() : '';
-      draw();
+  /* ---------- Works: pinned horizontal strip, hovered project named on the floor bar ---------- */
+  const strip = document.querySelector('.work-strip');
+  if (strip) {
+    const track = strip.querySelector('.work-track');
+    const pin = document.createElement('div'); pin.className = 'work-pin';
+    strip.before(pin); pin.append(strip);
+    const desktop = matchMedia('(min-width: 781px)');
+    let span = 0;
+    const layout = () => {
+      if (!desktop.matches || reduce) { pin.style.height = ''; strip.classList.remove('is-pinned'); track.style.transform = ''; span = 0; return; }
+      span = Math.max(0, track.scrollWidth + parseFloat(getComputedStyle(track).paddingRight) - innerWidth);
+      pin.style.height = (strip.offsetHeight + span) + 'px';
+      strip.style.position = 'sticky';
+      strip.style.top = Math.max(130, (innerHeight + 40 - strip.offsetHeight) / 2) + 'px';
+      move();
     };
-    index.querySelectorAll('.work-entry').forEach(e => {
-      e.addEventListener('pointerenter', () => set(e.dataset.project));
-      e.addEventListener('focus', () => set(e.dataset.project));
-      e.addEventListener('blur', () => set(null));
+    const move = () => {
+      if (!span) return;
+      const top = parseFloat(getComputedStyle(strip).top) || 0;
+      const prog = Math.min(1, Math.max(0, (top - pin.getBoundingClientRect().top) / span));
+      track.style.transform = 'translate3d(' + (-prog * span) + 'px,0,0)';
+    };
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', layout);
+    desktop.addEventListener('change', layout);
+    addEventListener('load', layout);
+    layout();
+    strip.querySelectorAll('.work-group').forEach(g => {
+      const name = g.querySelector('.work-title').textContent;
+      const on = () => { note = name; draw(); }, off = () => { note = ''; draw(); };
+      g.addEventListener('pointerenter', on); g.addEventListener('focus', on);
+      g.addEventListener('pointerleave', off); g.addEventListener('blur', off);
     });
-    index.addEventListener('pointerleave', () => set(null));
   }
+
   /* ---------- Contact: type "Contact" inside the bracket when it comes into view ---------- */
   const ct = document.querySelector('.contact-typed');
   if (ct && !reduce && 'IntersectionObserver' in window) {

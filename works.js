@@ -114,12 +114,11 @@ const viewerTitle = viewer.querySelector('h2');
 const viewerImage = viewer.querySelector('img');
 const viewerCaption = viewer.querySelector('.viewer-caption');
 
-for (const card of document.querySelectorAll('button.work-entry[data-full]')) {
+for (const card of document.querySelectorAll('button.work-group[data-full]')) {
   card.addEventListener('click', () => {
     const image = card.querySelector('img');
-    const [name, category] = card.querySelector('.work-entry-label').innerText.replace('■', '').trim().split('\n');
-    viewerTitle.textContent = name.trim();
-    viewerCaption.textContent = (category || '').trim();
+    viewerTitle.textContent = card.querySelector('.work-title').textContent;
+    viewerCaption.textContent = card.querySelector('.work-cat').textContent;
     viewerImage.src = card.dataset.full;
     viewerImage.style.maxWidth = '100%';
     viewerImage.alt = image.alt;
