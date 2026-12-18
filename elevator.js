@@ -3,10 +3,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
-  /* ---------- Cover title: "(Portfolio)" typed with a block cursor, a thumbnail box before the cursor at the end ---------- */
+  /* ---------- Cover title: "(Portfolio)" typed with a block cursor ---------- */
   const title = document.querySelector('.cover-title');
-  const THUMBS = ['icon-redesign','rhythm-phone-bed','typography-monitor','t-membership-new','limen-hd','freitag-hero','today-house-mockup','rhythm-mockups','t-membership-mockups','freitag-campaign'].map(n => 'assets/thumbs/' + n + '.webp');
-  THUMBS.forEach(src => { const i = new Image(); i.src = src; });
 
   async function typeTitle() {
     if (!title) return;
@@ -14,19 +12,12 @@
     const span = title.querySelector('span');
     span.setAttribute('aria-hidden', 'true');
     if (reduce) return;
-    span.innerHTML = '(<span class="type-text"></span><span class="type-thumb" style="width:0"><img alt=""></span><span class="type-cursor"></span>)';
+    span.innerHTML = '(<span class="type-text"></span><span class="type-cursor"></span>)';
     const text = span.querySelector('.type-text'), cur = span.querySelector('.type-cursor');
-    const box = span.querySelector('.type-thumb'), img = box.querySelector('img');
     const blink = (ms, period = 900) => cur.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: period, iterations: ms / period, easing: 'ease-in-out' }).finished;
     await blink(1800);
     for (const ch of 'Portfolio') { text.textContent += ch; await wait(110 + Math.random() * 90); }
-    // thumbnail box opens before the cursor and cycles through work thumbnails
-    let k = 0; img.src = THUMBS[0];
-    const cycle = setInterval(() => { k = (k + 1) % THUMBS.length; img.src = THUMBS[k]; }, 110);
-    await box.animate([{ width: '0em' }, { width: '1.5em' }], { duration: 350, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
-    await wait(1400);
-    await box.animate([{ width: '1.5em' }, { width: '0em' }], { duration: 450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
-    clearInterval(cycle); box.remove();
+    await wait(500);
     await blink(2700);
     await cur.animate([{ opacity: 1, width: '.6em', marginLeft: '.03em' }, { opacity: 0, width: '0em', marginLeft: '0em' }], { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
     cur.remove();

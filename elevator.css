@@ -21,7 +21,7 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 .cover-author span { display: inline; margin: 0 .35em 0 0; font-weight: 500; }
 
 /* Cover title: typed inside the brackets with a block cursor. */
-.cover-title { font-family: var(--mono); font-weight: 300; font-size: min(11.2vw, 30svh); letter-spacing: -.06em; line-height: 1; }
+.cover-title { align-self: start; margin-block-start: clamp(1.5rem, 4svh, 3.5rem); font-family: var(--mono); font-weight: 300; font-size: min(11.2vw, 30svh); letter-spacing: -.06em; line-height: 1; }
 .cover-title > span { transform: none; }
 .type-cursor { display: inline-block; width: .6em; height: .74em; margin-inline-start: .03em; vertical-align: -.01em; background: currentColor; }
 .type-thumb { position: relative; display: inline-block; height: .74em; vertical-align: -.01em; overflow: hidden; }
