@@ -1,21 +1,7 @@
 const workItems = document.querySelectorAll('.work-item');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Preserve the heading as accessible text while revealing letters in place.
-const title = document.querySelector('.cover-title');
-const titleText = title.querySelector('span');
-if (!motionPreference.matches && !document.documentElement.classList.contains('has-portfolio-intro')) {
-  const text = titleText.textContent;
-  title.setAttribute('aria-label', text);
-  titleText.setAttribute('aria-hidden', 'true');
-  titleText.replaceChildren(...Array.from(text, (character, index) => {
-    const letter = document.createElement('span');
-    letter.className = 'type-character';
-    letter.textContent = character;
-    letter.style.setProperty('--type-delay', `${0.2 + index * 0.12}s`);
-    return letter;
-  }));
-}
+// The cover title typing now lives in elevator.js.
 
 // Reveal About copy by line or row so each part enters from below on its own.
 if ('IntersectionObserver' in window) {
@@ -128,13 +114,14 @@ const viewerTitle = viewer.querySelector('h2');
 const viewerImage = viewer.querySelector('img');
 const viewerCaption = viewer.querySelector('.viewer-caption');
 
-for (const card of document.querySelectorAll('button.work-card')) {
+for (const card of document.querySelectorAll('button.work-entry[data-full]')) {
   card.addEventListener('click', () => {
     const image = card.querySelector('img');
-    viewerTitle.textContent = card.querySelector('.work-name').textContent;
-    viewerCaption.textContent = card.querySelector('.work-category').textContent;
-    viewerImage.src = image.src;
-    viewerImage.style.maxWidth = image.naturalWidth ? `${image.naturalWidth}px` : "100%";
+    const [name, category] = card.querySelector('.work-entry-label').innerText.replace('■', '').trim().split('\n');
+    viewerTitle.textContent = name.trim();
+    viewerCaption.textContent = (category || '').trim();
+    viewerImage.src = card.dataset.full;
+    viewerImage.style.maxWidth = '100%';
     viewerImage.alt = image.alt;
     viewer.showModal();
   });
