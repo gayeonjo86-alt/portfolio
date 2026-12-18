@@ -67,3 +67,33 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
   .fill-caret { animation: none; }
   .work-extra, .work-entry-thumb img { transition: none; }
 }
+
+/* Contact: a black closing screen with the bracket typed in the centre. */
+.works-footer.contact { position: relative; container: none; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--floor-bar) + 8rem) var(--edge) 2.5rem; background: #0e0e0e; color: #f2f2ee; font-family: var(--mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: -.02em; }
+.contact a { color: inherit; text-decoration: none; }
+.contact a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.contact-top { display: flex; justify-content: space-between; align-items: start; }
+.contact-meta { display: grid; grid-template-columns: auto auto; column-gap: 1.6rem; row-gap: .9rem; margin: 0; line-height: 1.45; }
+.contact-meta dt { color: #6c6c68; }
+.contact-meta dd { margin: 0; }
+.contact-center { align-self: center; text-align: center; }
+.contact-title { margin: 0; font-size: min(10vw, 22svh); font-weight: 300; letter-spacing: -.06em; line-height: 1; text-transform: none; white-space: nowrap; }
+.contact-title .type-cursor { background: #f2f2ee; }
+.contact-copy { margin-block-start: 2rem; color: #8a8a86; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: clamp(.9rem, 1.05vw, 1.05rem); font-weight: 400; letter-spacing: -.01em; text-transform: none; }
+.contact-side { position: absolute; top: 50%; transform: translateY(-50%); }
+.contact-side--left { left: var(--edge); }
+.contact-side--right { right: var(--edge); }
+.contact-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
+.contact-year { color: #6c6c68; }
+.contact-mail { font-size: clamp(.8rem, 1vw, 1rem); }
+.contact-top-link { justify-self: end; }
+@media (max-width: 700px) {
+  .works-footer.contact { padding-block-start: calc(var(--floor-bar) + 7rem); }
+  .contact-side--right { margin-block-end: 2rem; }
+  .contact-top { flex-direction: column; gap: 1.5rem; }
+  .contact-side { position: static; transform: none; }
+  .contact-center { padding-block: 4rem; }
+  .contact-bottom { grid-template-columns: 1fr; gap: .8rem; text-align: left; }
+  .contact-top-link { justify-self: start; }
+  .works-footer.contact { grid-template-rows: auto 1fr auto auto auto; }
+}
