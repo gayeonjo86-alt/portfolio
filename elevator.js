@@ -109,34 +109,15 @@
     io.observe(introBox);
   }
 
-  /* ---------- Works: pinned horizontal strip, hovered project named on the floor bar ---------- */
-  const strip = document.querySelector('.work-strip');
-  if (strip) {
-    const track = strip.querySelector('.work-track');
-    const pin = document.createElement('div'); pin.className = 'work-pin';
-    strip.before(pin); pin.append(strip);
-    const desktop = matchMedia('(min-width: 781px)');
-    let span = 0;
-    const layout = () => {
-      if (!desktop.matches || reduce) { pin.style.height = ''; strip.classList.remove('is-pinned'); track.style.transform = ''; span = 0; return; }
-      span = Math.max(0, track.scrollWidth + parseFloat(getComputedStyle(track).paddingRight) - innerWidth);
-      pin.style.height = (strip.offsetHeight + span) + 'px';
-      strip.style.position = 'sticky';
-      strip.style.top = Math.max(130, (innerHeight + 40 - strip.offsetHeight) / 2) + 'px';
-      move();
-    };
-    const move = () => {
-      if (!span) return;
-      const top = parseFloat(getComputedStyle(strip).top) || 0;
-      const prog = Math.min(1, Math.max(0, (top - pin.getBoundingClientRect().top) / span));
-      track.style.transform = 'translate3d(' + (-prog * span) + 'px,0,0)';
-    };
-    addEventListener('scroll', move, { passive: true });
-    addEventListener('resize', layout);
-    desktop.addEventListener('change', layout);
-    addEventListener('load', layout);
-    layout();
-    strip.querySelectorAll('.work-group').forEach(g => {
+  /* ---------- Works: split the cards into two staggered columns; name the hovered project on the floor bar ---------- */
+  const board = document.querySelector('.work-board');
+  if (board) {
+    const track = board.querySelector('.work-track');
+    const groups = [...track.querySelectorAll('.work-group')];
+    const cols = [document.createElement('div'), document.createElement('div')];
+    cols.forEach(c => { c.className = 'work-col'; track.append(c); });
+    groups.forEach((g, i) => cols[i % 2].append(g));
+    groups.forEach(g => {
       const name = g.querySelector('.work-title').textContent;
       const on = () => { note = name; draw(); }, off = () => { note = ''; draw(); };
       g.addEventListener('pointerenter', on); g.addEventListener('focus', on);
