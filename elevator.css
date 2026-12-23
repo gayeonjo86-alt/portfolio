@@ -142,3 +142,4 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
   .scroll-word { color: inherit; }
   .profile-portrait, #profile-title, .profile-details .group-title, .project-list .project { clip-path: none; transform: none; }
 }
+.work-meta { border-block-start: 0; padding-block-start: 0; }
