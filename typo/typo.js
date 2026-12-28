@@ -63,13 +63,6 @@ if (dots) {
   const draw = () => d.forEach((e, j) => e.classList.toggle('off', !S[i].includes(j)));
   draw(); if (!still) setInterval(() => { i = (i + 1) % S.length; draw(); }, 1000);
 }
-const art = document.querySelector('[data-art3]');
-if (art) {
-  let t; const set = n => art.dataset.i = n;
-  const play = () => { clearTimeout(t); set(1); t = setTimeout(() => set(2), 900); }, stop = () => { clearTimeout(t); set(0); };
-  if (touch) art.addEventListener('click', () => art.dataset.i === '0' ? play() : stop());
-  else { art.addEventListener('mouseenter', play); art.addEventListener('mouseleave', stop); }
-}
 // 05 첫 화면
 const h5 = document.querySelector('[data-hero5]');
 if (h5) { const t = setTimeout(() => h5.classList.add('on'), still ? 0 : 1400); h5.onclick = () => { clearTimeout(t); h5.classList.toggle('on'); }; }

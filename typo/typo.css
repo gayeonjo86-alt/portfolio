@@ -99,10 +99,21 @@ a{color:inherit;text-decoration:none}
 .dots i.off{opacity:0;transform:scale(.3)}
 .rain img{max-width:none;animation:rain 6s infinite cubic-bezier(.4,0,.3,1)}
 @keyframes rain{0%{clip-path:inset(0 91% 0 0)}55%,88%{clip-path:inset(0)}100%{clip-path:inset(0 91% 0 0)}}
-.art3 img{position:absolute;left:0;top:0;max-width:none;transition:opacity .5s}
-.art3 img:not(:first-child){opacity:0}
-.art3[data-i="1"] img:nth-child(2),.art3[data-i="2"] img:nth-child(3){opacity:1}
-.art3[data-i="1"] img:first-child,.art3[data-i="2"] img:first-child{opacity:0}
+/* 도형 쌓기: 화면에 들어오면 쌓이고, 누르면 다시 쌓인다 */
+.stack{cursor:pointer}
+.stack svg{display:block;overflow:visible}
+.stack .blk,.stack .blk>g{transform-box:fill-box}
+.stack .blk{transform-origin:50% 100%;opacity:0}
+.stack.on .blk{animation:drop .8s var(--d) both}
+@keyframes drop{0%{opacity:0;transform:translateY(var(--y));animation-timing-function:cubic-bezier(.5,0,.9,.6)}18%{opacity:1}52%{transform:none;animation-timing-function:ease-out}62%{transform:scale(1.1,.86);animation-timing-function:ease-out}76%{transform:translateY(-9px) scale(.97,1.04);animation-timing-function:ease-in}90%{transform:scale(1.03,.96)}100%{opacity:1;transform:none}}
+.stack .spin{transform-origin:50% 50%}.stack .rock,.stack .sway,.stack .hop{transform-origin:50% 100%}.stack .twk{transform-origin:50% 50%}
+.stack.on .spin{animation:sp 10s 2.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.stack.on .rock{animation:rk 2.6s 2.8s ease-in-out infinite}@keyframes rk{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.stack.on .sway{animation:sw 3s 2.8s ease-in-out infinite}@keyframes sw{25%{transform:skewX(-4deg)}75%{transform:skewX(4deg)}}
+.stack.on .twk{animation:tk 2.2s 2.8s ease-in-out infinite}@keyframes tk{50%{transform:scale(.62) rotate(45deg)}}
+.stack.on .slide{animation:sl 3.2s 2.8s ease-in-out infinite}@keyframes sl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.stack.on .hop{animation:hp 1.8s 2.8s infinite}@keyframes hp{0%,40%,100%{transform:none}20%{transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){.stack .blk{opacity:1}}
 .dia .rotate-45x{transform:rotate(45deg);transition:transform .7s cubic-bezier(.4,0,.2,1)}
 .dia.on .rotate-45x{transform:rotate(90deg)}
 @media(hover:hover){.dia:hover .rotate-45x{transform:rotate(90deg)}}
@@ -3539,10 +3550,10 @@ a{color:inherit;text-decoration:none}
 }
 .t392 {
   position: absolute;
-  top: 339px;
-  left: 98px;
-  height: 609px;
-  width: 690px;
+  top: 403px;
+  left: 167px;
+  height: 520px;
+  width: 731px;
 }
 .t393 {
   position: absolute;
