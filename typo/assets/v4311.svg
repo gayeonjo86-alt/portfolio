@@ -1,0 +1,24 @@
+<svg width="138" height="145" viewBox="0 0 138 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M114.558 46.9539C127.438 48.7033 137.043 59.7015 137.043 72.6996C137.043 86.0296 126.955 97.1971 113.694 98.548L91.7277 100.786L91.7277 43.853L114.558 46.9539Z" fill="url(#paint0_radial_1421_4311)"/>
+<path d="M88.8738 122.82C87.3738 135.056 76.9821 144.252 64.6539 144.252C52.043 144.252 41.5097 134.643 40.3552 122.085L38.0078 96.5517L92.0938 96.5517L88.8738 122.82Z" fill="url(#paint1_radial_1421_4311)"/>
+<path d="M22.4853 97.6828C9.60537 95.9335 8.14534e-06 84.9352 9.65432e-06 71.9371C1.12018e-05 58.6071 10.0877 47.4396 23.349 46.0887L45.3153 43.8511L45.3153 100.784L22.4853 97.6828Z" fill="url(#paint2_radial_1421_4311)"/>
+<path d="M41.2258 21.4323C42.7258 9.19565 53.1175 8.83329e-06 65.4457 1.11526e-05C78.0566 1.35251e-05 88.5899 9.60941 89.7445 22.1673L92.0918 47.7003L38.0059 47.7003L41.2258 21.4323Z" fill="url(#paint3_radial_1421_4311)"/>
+<defs>
+<radialGradient id="paint0_radial_1421_4311" cx="0" cy="0" r="1" gradientTransform="matrix(-0.746958 36.4272 -28.9941 -0.846978 115.132 64.3585)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#648BFF"/>
+<stop offset="1" stop-color="#F3F3F3"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1421_4311" cx="0" cy="0" r="1" gradientTransform="matrix(-34.6058 -0.786273 0.80463 -30.5201 72.6136 121.188)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#648BFF"/>
+<stop offset="1" stop-color="#F3F3F3"/>
+</radialGradient>
+<radialGradient id="paint2_radial_1421_4311" cx="0" cy="0" r="1" gradientTransform="matrix(0.74696 -36.4272 28.9941 0.84698 21.9107 80.2783)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#648BFF"/>
+<stop offset="1" stop-color="#F3F3F3"/>
+</radialGradient>
+<radialGradient id="paint3_radial_1421_4311" cx="0" cy="0" r="1" gradientTransform="matrix(34.6058 0.786276 -0.804633 30.5201 57.486 23.0639)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#648BFF"/>
+<stop offset="1" stop-color="#F3F3F3"/>
+</radialGradient>
+</defs>
+</svg>
