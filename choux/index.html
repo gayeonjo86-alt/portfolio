@@ -8,17 +8,20 @@
 <meta property="og:image" content="https://gayeonjo86-alt.github.io/portfolio/assets/choux.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-500.woff2) format("woff2");font-weight:500;font-display:swap}
+/* same face, enlarged to sit level with Hangul, for Latin words and figures inside running text */
+@font-face{font-family:CorText;src:url(fonts/cormorant-600.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:116%;ascent-override:80%;descent-override:20%;line-gap-override:0%;unicode-range:U+26,U+30-39,U+40-5A,U+61-7A}
 @font-face{font-family:Pretendard;src:url(fonts/pretendard.woff2) format("woff2");font-weight:45 920;font-display:swap}
-@font-face{font-family:Italiana;src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
-:root{--ink:#2b2c38;--sub:#6d6f80;--blue:#5f7fc9;--sky:#7f9fd8;--grey:#f1f1f7;--g:max(5vw,20px);--gap:clamp(12px,1.7vw,32px);--s:clamp(64px,8vw,150px);--t:clamp(30px,3.2vw,60px);--lead:clamp(17px,1.42vw,26px);--body:clamp(16px,1.18vw,21px)}
+:root{--ink:#2b2c38;--sub:#6d6f80;--blue:#5f7fc9;--sky:#7f9fd8;--grey:#f1f1f7;--g:max(5vw,20px);--gap:clamp(12px,1.7vw,32px);--s:clamp(64px,8vw,150px);--t:clamp(32px,3.5vw,66px);--lead:clamp(14.5px,1.06vw,19px);--body:clamp(14px,1vw,18px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:400 var(--body)/1.75 Manrope,Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:400 var(--body)/1.75 CorText,Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
 img,video{display:block;width:100%;height:auto;object-fit:cover}
 h1,h2,h3,p,figure,ol{margin:0;padding:0}
-h2{font-weight:400;font-size:var(--t);line-height:1.15;letter-spacing:-.025em;color:var(--blue);margin-top:-.16em}
+h2,h3,.en{font-family:Cormorant,serif;font-weight:500;font-feature-settings:"lnum"}
+h2{font-size:var(--t);line-height:1.02;letter-spacing:-.02em;color:var(--blue);margin-top:-.18em}
 h2 span{display:block}
-a{color:inherit;text-underline-offset:5px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* one grid: every section shares the same margins, gap and column starts */
@@ -29,32 +32,30 @@ a{color:inherit;text-underline-offset:5px}
 .hd p,.say p,.lead{max-width:32em;font-size:var(--lead);line-height:1.7;letter-spacing:-.01em;text-wrap:pretty;margin-top:-.3em}
 .grey{background:var(--grey)}
 
-.hero{position:relative;height:min(56.25vw,100vh);min-height:480px;overflow:hidden;background:linear-gradient(#7c9cd4,#86a3dc 70%,#98ace2);color:#fff}
-.hero .by{position:absolute;z-index:1;inset:clamp(20px,2.4vw,46px) var(--g) auto;display:flex;justify-content:space-between;font-size:var(--body);line-height:1.3}
-.hero h1{position:absolute;inset:0 0 auto;top:15%;text-align:center;text-indent:-.6vw;font:400 29.9vw/.86 Italiana,serif;white-space:nowrap}
-.hero img{position:absolute;width:min(50vw,89vh);left:50%;transform:translateX(-50%);top:31%}
+.hero{position:relative;height:min(62vw,100vh);min-height:480px;overflow:hidden;background:linear-gradient(#7c9cd4,#86a3dc 70%,#98ace2);color:#fff}
+.hero .by{position:absolute;z-index:1;inset:clamp(20px,2.2vw,42px) var(--g) auto;display:flex;justify-content:space-between;font:500 clamp(17px,1.35vw,25px)/1.2 Cormorant,serif}
+.hero h1{position:absolute;inset:12% var(--g) auto}
+.hero h1 svg,.last svg{display:block;width:100%;height:auto;overflow:visible}
+.hero img{position:absolute;height:71%;width:auto;left:50%;transform:translateX(-50%);bottom:1%}
 
 .about .two>div{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,76px)}
-.about img{aspect-ratio:3/2}
-.about ol{list-style:none;border-top:1px solid #cfd6ea}
-.about li{display:grid;grid-template-columns:3.2em 1fr;padding:.72em 0;border-bottom:1px solid #cfd6ea;line-height:1.5}
-.about li i{font-style:normal;color:var(--blue);font-variant-numeric:tabular-nums}
+.about ol{list-style:none}
+.about li{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;padding:.32em 0;line-height:1.5}
+.about li i{font-style:normal;color:var(--blue);font-feature-settings:"lnum"}
 
-.sheet{padding:0 0 var(--s);overflow:hidden}.sheet .hd{padding:0 var(--g)}
-.belt{display:flex;width:max-content;animation:go 70s linear infinite}
-.belt img{flex:none;width:clamp(150px,21vw,410px);aspect-ratio:3/4;margin-right:var(--gap)}
-.belt:hover{animation-play-state:paused}
-@keyframes go{to{transform:translateX(-50%)}}
+.sheet{padding-top:0}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.turn{padding-top:0}
 
-.turn video{aspect-ratio:3/4;background:#f3f4fa}
+.turn video{aspect-ratio:576/688;background:#f3f4fa}
 .turn .who{display:flex;gap:clamp(10px,1.2vw,22px);align-items:center;margin-top:var(--gap)}
 .who img{width:clamp(44px,5.4vw,104px);aspect-ratio:3/4;flex:none}
-.who h3{font-weight:400;font-size:clamp(20px,2vw,38px);line-height:1.2;letter-spacing:-.02em;color:var(--blue)}
-.who p{line-height:1.5;color:var(--sub)}
+.who h3{font-size:clamp(23px,2.3vw,43px);line-height:1.1;letter-spacing:-.015em;color:var(--blue)}
+.who p{font:500 clamp(16px,1.25vw,23px)/1.35 Cormorant,serif;color:var(--sub)}
 
-.world img{aspect-ratio:4/5}
-.duo{margin-top:var(--gap)}
-.duo img{aspect-ratio:4/3}
+/* widths follow each picture's own ratio, so both show whole at one height */
+.duo{margin-top:var(--gap);display:flex;gap:var(--gap)}
+.duo img{width:0;flex:1.5}.duo img+img{flex:1.3333}
 
 .ph{position:relative;width:86%;margin:0 auto;padding:clamp(3px,.5vw,10px);border-radius:13%/6.3%;background:#16171c;box-shadow:0 1.6vw 3vw #3b4a7a30}
 .ph>div{position:relative;overflow:hidden;border-radius:11.5%/5.5%;background:#0c1014;padding-top:7.5%}
@@ -62,23 +63,22 @@ a{color:inherit;text-underline-offset:5px}
 .ph video{position:absolute;left:0;top:calc(7.5% * 690 / 1492 + 14.4%);aspect-ratio:692/826}
 
 .say .two{align-items:end}
-.say .two>img{aspect-ratio:4/5;object-position:50% 20%}
 .say .tx{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .say p+p{margin-top:1.2em}
 
-.last{background:var(--sky);color:#fff;text-align:center;text-indent:-.6vw;font:400 29.9vw/.86 Italiana,serif;padding:7vw 0 6vw;overflow:hidden;white-space:nowrap}
-footer{background:#17181f;color:#fff;padding:clamp(24px,2.4vw,46px) var(--g);display:flex;justify-content:space-between;gap:20px;font-size:16px}
+.last{background:var(--sky);color:#fff;padding:6vw var(--g)}
+footer{background:#17181f;color:#fff;padding:clamp(24px,2.4vw,46px) var(--g);display:flex;justify-content:space-between;gap:20px;font:500 clamp(17px,1.25vw,23px)/1.3 Cormorant,serif}
 footer p{color:#b9bccd}
 
 @media(max-width:760px){
- .hero{height:min(150vw,86vh)}.hero h1{top:17%}.hero img{width:112vw;top:29%}
+.hero{height:158vw;min-height:0}.hero h1{top:17vw}.hero img{height:auto;width:92vw;bottom:3vw}
+ .views{grid-template-columns:1fr 1fr}
  .hd,.about .two,.say .two{grid-template-columns:1fr;row-gap:24px}
  .about .two{row-gap:40px}
  .insta .three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(var(--g)*-1);scroll-padding:var(--g);padding:0 var(--g) 32px}
  .insta .ph{flex:none;width:72vw;scroll-snap-align:start;margin:0;padding:7px}
- .turn .who{display:block}.who h3{margin-top:10px}.who p{font-size:14px;line-height:1.4}
+ .turn .who{display:block}.who h3{margin-top:10px}.who p{font-size:16px;line-height:1.2}
 }
-@media(prefers-reduced-motion:reduce){.belt{animation:none}.sheet{overflow-x:auto}}
 #pf-back{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#111;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:.01em;text-decoration:none;border:1px solid rgba(0,0,0,.1);box-shadow:0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s}
 #pf-back:hover,#pf-back:focus-visible{background:#111;color:#fff}
 #pf-back span{font-size:17px}
@@ -89,14 +89,14 @@ footer p{color:#b9bccd}
 <a id="pf-back" href="../index.html#works" aria-label="포트폴리오로 돌아가기"><span aria-hidden="true">←</span>Portfolio</a>
 <section class="hero">
   <div class="by"><span>JOIEJO</span><span>Virtual Artist Project</span></div>
-  <h1>CHOUX</h1>
-  <img src="img/trio.webp?v=2" width="1122" height="1402" alt="여우, 토끼, 사슴 가면을 쓰고 나란히 선 CHOUX 세 멤버">
+  <h1><svg role="img" aria-label="CHOUX" viewBox="68 148 1150 233" fill="currentColor"><path d="M277,165L292,233L287,234C275,188 243,154 197,154C140,154 104,199 104,262C104,326 146,371 204,371C245,371 275,346 291,303L296,305C281,351 244,378 188,378C117,378 68,328 68,262C68,196 119,148 191,148C222,148 248,156 266,173ZM296,155H358V158Q342,159 342,173V354Q342,368 358,369V372H296V369Q312,368 312,354V173Q312,159 296,158ZM448,155H510V158Q494,159 494,173V354Q494,368 510,369V372H448V369Q464,368 464,354V173Q464,159 448,158ZM340,258.5H466V263.5H340ZM768,155H838V158Q815,159 815,173V300C815,346 840,372 886,372C935,372 963,343 963,296V173Q963,159 937,158V155H995V158Q970,159 970,173V297C970,350 938,381 882,381C820,381 785,350 785,296V173Q785,159 768,158ZM970,155H1046V158Q1022,160 1031,173L1183,354Q1196,369 1218,369V372H1141V369Q1161,367 1149,354L986,164Q981,158 970,158ZM1145,155H1212V158Q1188,160 1174,174L1012,354Q1003,367 1033,369V372H964V369Q985,367 999,354L1161,174Q1170,160 1145,158Z"/><path fill-rule="evenodd" d="M637,148C710,148 765,197 765,264C765,332 711,381 638,381C565,381 510,332 510,264C510,197 564,148 637,148ZM633,153C580,153 545,196 545,256C545,323 586,376 643,376C695,376 730,333 730,272C730,206 690,153 633,153Z"/></svg></h1>
+  <img src="img/trio.webp?v=3" width="1122" height="1402" alt="여우, 토끼, 사슴 가면을 쓰고 나란히 선 CHOUX 세 멤버">
 </section>
 
 <section class="sec about"><div class="two">
   <div>
     <h2><span>VIRTUAL</span><span>ARTIST IP</span></h2>
-    <img loading="lazy" src="img/cards.jpg?v=2" width="1080" height="720" alt="CHOUX 명함을 내미는 세 사람의 손">
+    <img loading="lazy" src="img/cards.jpg?v=3" width="1080" height="720" alt="CHOUX 명함을 내미는 세 사람의 손">
   </div>
   <div>
     <p class="lead">AI를 활용해 가상의 아티스트를 기획하고 하나의 독립적인 IP로 구축하는 프로젝트입니다. 멤버의 아이덴티티와 콘셉트부터 그룹의 세계관까지 설계하여 일관된 아티스트 브랜드를 만들어갑니다.</p>
@@ -112,65 +112,62 @@ footer p{color:#b9bccd}
 
 <section class="sec sheet">
   <div class="two hd"><h2><span>CHARACTER</span><span>SHEET</span></h2><p>정면, 반측면, 측면, 뒷모습까지 같은 인물로 보이도록 멤버마다 기준 이미지를 만들었습니다.</p></div>
-  <div class="belt" id="belt"></div>
+  <div class="views" id="views"></div>
 </section>
-
-<img loading="lazy" src="img/eyes.jpg?v=2" width="2000" height="926" alt="파스텔 글리터를 올린 소라의 눈매 클로즈업">
 
 <section class="sec turn">
   <div class="two hd"><h2><span>MEMBER</span><span>IDENTITY</span></h2><p>머리색과 가면으로 세 멤버를 구분합니다. 고개를 돌려도 얼굴이 이어지는 영상으로 한 사람의 인상을 완성했습니다.</p></div>
   <div class="three">
-    <div><video src="img/sora.mp4?v=2" poster="img/sora-poster.jpg?v=2" preload="none" muted loop playsinline aria-label="고개를 돌리는 소라"></video>
-      <div class="who"><img loading="lazy" src="img/mask-fox.jpg?v=2" alt="여우 가면"><div><h3>SORA</h3><p>The first face of CHOUX.</p></div></div></div>
-    <div><video src="img/sena.mp4?v=2" poster="img/sena-poster.jpg?v=2" preload="none" muted loop playsinline aria-label="고개를 돌리는 세나"></video>
-      <div class="who"><img loading="lazy" src="img/mask-rabbit.jpg?v=2" alt="토끼 가면"><div><h3>SENA</h3><p>Another face of CHOUX.</p></div></div></div>
-    <div><video src="img/rizel.mp4?v=2" poster="img/rizel-poster.jpg?v=2" preload="none" muted loop playsinline aria-label="고개를 돌리는 리젤"></video>
-      <div class="who"><img loading="lazy" src="img/mask-deer.jpg?v=2" alt="사슴 가면"><div><h3>RIZEL</h3><p>Now, CHOUX is complete.</p></div></div></div>
+    <div><video src="img/sora.mp4?v=3" poster="img/sora-poster.jpg?v=3" preload="none" muted loop playsinline aria-label="고개를 돌리는 소라"></video>
+      <div class="who"><img loading="lazy" src="img/mask-fox.jpg?v=3" alt="여우 가면"><div><h3>SORA</h3><p>The first face of CHOUX.</p></div></div></div>
+    <div><video src="img/sena.mp4?v=3" poster="img/sena-poster.jpg?v=3" preload="none" muted loop playsinline aria-label="고개를 돌리는 세나"></video>
+      <div class="who"><img loading="lazy" src="img/mask-rabbit.jpg?v=3" alt="토끼 가면"><div><h3>SENA</h3><p>Another face of CHOUX.</p></div></div></div>
+    <div><video src="img/rizel.mp4?v=3" poster="img/rizel-poster.jpg?v=3" preload="none" muted loop playsinline aria-label="고개를 돌리는 리젤"></video>
+      <div class="who"><img loading="lazy" src="img/mask-deer.jpg?v=3" alt="사슴 가면"><div><h3>RIZEL</h3><p>Now, CHOUX is complete.</p></div></div></div>
   </div>
 </section>
 
 <section class="sec grey world">
-  <div class="two hd"><h2><span>THREE FACES.</span><span>ONE IDENTITY.</span></h2><p>여우, 토끼, 사슴. 세 사람은 서로 다른 얼굴을 같은 수트와 가면 아래에 숨깁니다.<br>Things are not always what they seem.</p></div>
+  <div class="two hd"><h2><span>THREE FACES.</span><span>ONE IDENTITY.</span></h2><p>여우, 토끼, 사슴. 세 사람은 서로 다른 얼굴을 같은 수트와 가면 아래에 숨깁니다.<br><span class="en" lang="en" style="font-size:1.2em">Things are not always what they seem.</span></p></div>
   <div class="two">
-    <img loading="lazy" src="img/three.jpg?v=2" width="1122" height="1402" alt="파란 배경 앞에 나란히 선 여우, 토끼, 사슴 가면의 세 멤버">
-    <img loading="lazy" src="img/table.jpg?v=2" width="1122" height="1402" alt="분홍 달이 뜬 방에서 테이블에 턱을 괸 세 멤버">
+    <img loading="lazy" src="img/three.jpg?v=3" width="1122" height="1402" alt="파란 배경 앞에 나란히 선 여우, 토끼, 사슴 가면의 세 멤버">
+    <img loading="lazy" src="img/table.jpg?v=3" width="1122" height="1402" alt="분홍 달이 뜬 방에서 테이블에 턱을 괸 세 멤버">
   </div>
 </section>
 
 <section class="sec">
   <div class="two hd"><h2><span>OUTSIDE</span><span>THE FRAME</span></h2><p>명화 속으로 들어간 CHOUX. 최후의 만찬, 이삭 줍는 여인들, 절규의 장면에 세 멤버를 앉혀 그룹의 이야기를 과거의 그림까지 넓혔습니다.</p></div>
-  <img loading="lazy" src="img/supper.jpg?v=2" width="1696" height="880" alt="최후의 만찬 한가운데 앉은 세 멤버">
-  <div class="two duo">
-    <img loading="lazy" src="img/gleaners.jpg?v=2" width="1536" height="1024" alt="들판에서 이삭을 줍는 세 멤버">
-    <img loading="lazy" src="img/scream.jpg?v=2" width="1448" height="1086" alt="다리 위에서 귀를 막고 소리치는 토끼 가면의 세나">
+  <img loading="lazy" src="img/supper.jpg?v=3" width="1696" height="880" alt="최후의 만찬 한가운데 앉은 세 멤버">
+  <div class="duo">
+    <img loading="lazy" src="img/gleaners.jpg?v=3" width="1536" height="1024" alt="들판에서 이삭을 줍는 세 멤버">
+    <img loading="lazy" src="img/scream.jpg?v=3" width="1448" height="1086" alt="다리 위에서 귀를 막고 소리치는 토끼 가면의 세나">
   </div>
 </section>
 
 <section class="sec grey insta">
   <div class="two hd"><h2><span>INSTAGRAM</span><span>ARCHIVE</span></h2><p>멤버 공개부터 명화 시리즈까지, CHOUX의 기록은 인스타그램에 쌓이고 있습니다.<br><a href="https://www.instagram.com/joiejo.zip/">@joiejo.zip</a></p></div>
   <div class="three">
-    <div class="ph"><div><img loading="lazy" src="img/ig-profile.jpg?v=2" width="690" height="1440" alt="joiejo.zip 인스타그램 프로필 화면"></div></div>
-    <div class="ph"><div><img loading="lazy" src="img/ig-scream.jpg?v=2" width="690" height="1440" alt="인스타그램 The Scream 게시물 화면"></div></div>
-    <div class="ph"><div><img loading="lazy" src="img/ig-rizel.jpg?v=2" width="690" height="1440" alt="인스타그램 리젤 소개 게시물 화면"><video src="img/rizel.mp4?v=2" poster="img/rizel-poster.jpg?v=2" preload="none" muted loop playsinline aria-hidden="true"></video></div></div>
+    <div class="ph"><div><img loading="lazy" src="img/ig-profile.jpg?v=3" width="690" height="1440" alt="joiejo.zip 인스타그램 프로필 화면"></div></div>
+    <div class="ph"><div><img loading="lazy" src="img/ig-scream.jpg?v=3" width="690" height="1440" alt="인스타그램 The Scream 게시물 화면"></div></div>
+    <div class="ph"><div><img loading="lazy" src="img/ig-rizel.jpg?v=3" width="690" height="1440" alt="인스타그램 리젤 소개 게시물 화면"><video src="img/rizel.mp4?v=3" poster="img/rizel-poster.jpg?v=3" preload="none" muted loop playsinline aria-hidden="true"></video></div></div>
   </div>
 </section>
 
 <section class="sec say"><div class="two">
-  <img loading="lazy" src="img/rizel.jpg?v=2" width="1145" height="1374" alt="리젤 정면 포트레이트">
+  <img loading="lazy" src="img/rizel.jpg?v=3" width="1145" height="1374" alt="리젤 정면 포트레이트">
   <div class="tx"><h2><span>REMEMBER</span><span>THE NAME</span></h2>
     <div><p>CHOUX는 이름, 얼굴, 의상, 공간이 하나의 규칙을 따릅니다. 회색 수트와 파란 스튜디오가 바탕이 되고, 머리색과 가면이 멤버를 구분합니다.</p>
     <p>인물은 모두 AI로 만든 가상의 캐릭터이며 실존 인물이 아닙니다.</p></div>
   </div>
 </div></section>
 
-<div class="last" aria-hidden="true">CHOUX</div>
+<div class="last" aria-hidden="true"><svg  viewBox="68 148 1150 233" fill="currentColor"><path d="M277,165L292,233L287,234C275,188 243,154 197,154C140,154 104,199 104,262C104,326 146,371 204,371C245,371 275,346 291,303L296,305C281,351 244,378 188,378C117,378 68,328 68,262C68,196 119,148 191,148C222,148 248,156 266,173ZM296,155H358V158Q342,159 342,173V354Q342,368 358,369V372H296V369Q312,368 312,354V173Q312,159 296,158ZM448,155H510V158Q494,159 494,173V354Q494,368 510,369V372H448V369Q464,368 464,354V173Q464,159 448,158ZM340,258.5H466V263.5H340ZM768,155H838V158Q815,159 815,173V300C815,346 840,372 886,372C935,372 963,343 963,296V173Q963,159 937,158V155H995V158Q970,159 970,173V297C970,350 938,381 882,381C820,381 785,350 785,296V173Q785,159 768,158ZM970,155H1046V158Q1022,160 1031,173L1183,354Q1196,369 1218,369V372H1141V369Q1161,367 1149,354L986,164Q981,158 970,158ZM1145,155H1212V158Q1188,160 1174,174L1012,354Q1003,367 1033,369V372H964V369Q985,367 999,354L1161,174Q1170,160 1145,158Z"/><path fill-rule="evenodd" d="M637,148C710,148 765,197 765,264C765,332 711,381 638,381C565,381 510,332 510,264C510,197 564,148 637,148ZM633,153C580,153 545,196 545,256C545,323 586,376 643,376C695,376 730,333 730,272C730,206 690,153 633,153Z"/></svg></div>
 <footer><span>JOIEJO</span><p>Archive of imagination.</p></footer>
 <script>
 {
   const names = {sora:'소라', sena:'세나', rizel:'리젤'}, view = ['', '정면', '반측면', '측면', '뒷모습'];
-  const order = [['sora',3],['sena',2],['rizel',4],['sora',1],['sena',3],['rizel',2],['sora',4],['sena',1],['rizel',3],['sora',2],['sena',4],['rizel',1]];
-  const row = hide => order.map(([n,i]) => `<img src="img/${n}-${i}.jpg?v=2" alt="${hide ? '' : names[n]+' '+view[i]}">`).join('');
-  document.getElementById('belt').innerHTML = row(false) + row(true);
+  document.getElementById('views').innerHTML = Object.keys(names).flatMap(n => [1,2,3,4].map(i =>
+    `<img loading="lazy" src="img/${n}-${i}.jpg?v=3" width="553" height="691" alt="${names[n]} ${view[i]}">`)).join('');
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const seen = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause();
