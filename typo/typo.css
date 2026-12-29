@@ -128,7 +128,7 @@ a{color:inherit;text-decoration:none}
 .c01{--bg:#628bff;--ink:#1d1d1d;--no:#fff}
 .c02{--bg:#222;--ink:#e8e8e8;--no:#86a4ff}
 .c03{--bg:#222;--ink:#e8e8e8;--no:#86a4ff}
-.c04{--bg:#eee;--ink:#222;--no:#e0268c}
+.c04{--bg:#eee;--ink:#222;--no:#628bff}
 .c05{--bg:#1c1c1c;--ink:#f3f3f3;--no:#fff}
 .cell>*{z-index:2}
 .cell .ttl p{color:var(--ink)}
