@@ -19,7 +19,7 @@
 #pi .pi-k{font-size:clamp(13px,1.11vw,20px);line-height:1.4;font-weight:500;letter-spacing:0;color:inherit;opacity:.72;margin-bottom:.75em}
 #pi ul{list-style:none}
 #pi li{font-size:clamp(15px,1.18vw,22px);line-height:1.65;font-weight:500;letter-spacing:0;color:inherit}
-#pi .pi-d{font-size:clamp(16px,1.46vw,27px);line-height:1.72;font-weight:400;letter-spacing:-.015em;color:inherit;text-wrap:pretty;max-width:none}
+#pi .pi-d{font-size:clamp(15px,1.25vw,23px);line-height:1.72;font-weight:400;letter-spacing:-.015em;color:inherit;text-wrap:pretty;max-width:none}
 /* the intro already has a back link, so the floating button waits until it is scrolled past */
 #pf-back,#back{transition:opacity .25s,visibility .25s,background .2s,color .2s,translate .2s}
 .pi-on #pf-back,.pi-on #back{opacity:0;visibility:hidden;pointer-events:none}
