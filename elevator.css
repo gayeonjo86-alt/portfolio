@@ -137,9 +137,11 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 .profile-intro-copy { --word-on: #6b6b6b; }
 .profile-portrait { clip-path: inset(calc(var(--open, 1) * 0%) 0 calc((1 - var(--open, 1)) * 100%) 0); }
 #profile-title { letter-spacing: calc(-0.01em + (1 - var(--tight, 1)) * .35em); }
-.profile-details .group-title, .project-list .project { transform: translateX(calc((1 - var(--slide, 1)) * -4rem)); }
+.profile-details .group-title, .profile-details .copy-line, .profile-details .group-category, .project-list .project { transform: translateX(calc((1 - var(--slide, 1)) * -4rem)); }
 @media (prefers-reduced-motion: reduce) {
   .scroll-word { color: inherit; }
-  .profile-portrait, #profile-title, .profile-details .group-title, .project-list .project { clip-path: none; transform: none; }
+  .profile-portrait, #profile-title, .profile-details .group-title, .profile-details .copy-line, .profile-details .group-category, .project-list .project { clip-path: none; transform: none; }
 }
 .work-meta { border-block-start: 0; padding-block-start: 0; }
+
+.copy-line { display: block; }

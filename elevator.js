@@ -147,7 +147,10 @@
     });
     const portrait = document.querySelector('.profile-portrait');
     const name = document.getElementById('profile-title');
-    const slides = [...document.querySelectorAll('.profile-details .group-title, .project-list .project')];
+    document.querySelectorAll('.profile-details .group-copy').forEach(p => {
+      p.innerHTML = p.innerHTML.split(/<br\s*\/?>/i).map(l => `<span class="copy-line">${l.trim()}</span>`).join('');
+    });
+    const slides = [...document.querySelectorAll('.profile-details .group-title, .profile-details .copy-line, .profile-details .group-category, .project-list .project')];
     const progress = (el, start, end) => { const r = el.getBoundingClientRect(); return clamp01((innerHeight * start - r.top) / (innerHeight * (start - end))); };
     const intro = document.querySelector('.profile-intro');
     let ticking = false;
