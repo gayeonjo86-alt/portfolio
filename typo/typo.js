@@ -81,37 +81,33 @@ if (el) {
     let want = p * L;
     for (let n = 0; n < seg.length; n++) { if (want <= seg[n] || n === seg.length - 1) { const q = Math.min(1, want / seg[n]), A = pts[n], B = pts[n + 1];
       return [A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, Math.atan2(B[1] - A[1], B[0] - A[0])]; } want -= seg[n]; } };
-  // 파란 사각형을 캔버스에 그리고 글자 모양으로 잘라서, 획 폭에 꼭 맞고 흰 틈이 남지 않게 한다
-  const cv = document.createElement('canvas'); cv.className = 'sqc'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
-  el.append(cv); sq.forEach(e => e.style.display = 'none');
-  let glyphs = null, R = 2;
-  const paintText = (x, W, H) => {
-    const t = el.querySelector('.t116'), box = el.getBoundingClientRect(), k = box.width / W || 1, cs = getComputedStyle(t);
-    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
-    const m = x.measureText('코'), node = t.firstChild, rg = document.createRange();
-    for (let n = 0; n < node.length; n++) { rg.setStart(node, n); rg.setEnd(node, n + 1); const r = rg.getBoundingClientRect();
-      x.fillText(node.data[n], (r.left - box.left) / k, (r.top - box.top) / k + m.fontBoundingBoxAscent); }
+  // 경로를 미리 촘촘히 계산하고 부드럽게 다듬어 둔 뒤, 재생할 때는 transform만 바꾼다
+  // 사각형은 크기가 변하지 않는 정사각형이라 움직이는 동안 찌그러지지 않는다
+  const N = 240; let track = null;
+  const build = () => {
+    mem.length = 0;
+    track = PATH.map((pts, j) => {
+      const raw = []; for (let n = 0; n <= N; n++) { const [px, py, a0] = at(pts, n / N); raw.push(snap(j, px, py, a0)); }
+      for (let n = 1; n < raw.length; n++) { let d = raw[n][3] - raw[n - 1][3]; while (d > Math.PI / 4) { raw[n][3] -= Math.PI / 2; d -= Math.PI / 2; } while (d < -Math.PI / 4) { raw[n][3] += Math.PI / 2; d += Math.PI / 2; } }
+      const sm = raw.map((_, n) => { let sx = 0, sy = 0, sa = 0, c = 0; for (let m = Math.max(0, n - 3); m <= Math.min(N, n + 3); m++) { sx += raw[m][0]; sy += raw[m][1]; sa += raw[m][3]; c++; } return [sx / c, sy / c, sa / c]; });
+      const ts = raw.map(r => r[2]).sort((p, q) => p - q), size = ts[ts.length >> 1] + 2;
+      return { sm, size };
+    });
+    sq.forEach((e, j) => { const s = track[j].size; e.style.cssText = `left:0;top:0;width:${s}px;height:${s}px;transition:none;will-change:transform;transform-origin:50% 50%`; });
   };
-  const prep = () => { const W = el.offsetWidth, H = el.offsetHeight; R = Math.min(3, (devicePixelRatio || 1) * (el.getBoundingClientRect().width / W || 1)) || 2;
-    cv.width = Math.round(W * R); cv.height = Math.round(H * R);
-    glyphs = document.createElement('canvas'); glyphs.width = cv.width; glyphs.height = cv.height;
-    const g = glyphs.getContext('2d'); g.scale(R, R); paintText(g, W, H); };
-  const draw = p => { if (!ink || !glyphs) return; const x = cv.getContext('2d');
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, cv.width, cv.height);
-    x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#628bff';
-    PATH.forEach((pts, j) => { const [px, py, a0] = at(pts, p), [cx, cy, t, a] = snap(j, px, py, a0), s = t;
-      x.save(); x.translate(cx, cy); x.rotate(a); x.fillRect(-s / 2, -s, s, s * 2); x.restore(); });
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(glyphs, 0, 0); x.globalCompositeOperation = 'source-over'; };
+  const draw = p => { if (!track) return; const f = p * N, i0 = Math.floor(f), i1 = Math.min(N, i0 + 1), q = f - i0;
+    sq.forEach((e, j) => { const { sm, size } = track[j], A = sm[i0], B = sm[i1];
+      const x = A[0] + (B[0] - A[0]) * q - size / 2, y = A[1] + (B[1] - A[1]) * q - size / 2, r = A[2] + (B[2] - A[2]) * q;
+      e.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}rad)`; }); };
   // 화면에 들어오면 처음부터 끝까지 한 번 재생한다
   let raf = 0;
-  const play = () => { cancelAnimationFrame(raf); if (still) { draw(1); return; } const t0 = performance.now(), D = 2600;
+  const play = () => { cancelAnimationFrame(raf); if (still) { draw(1); return; } const t0 = performance.now(), D = 3000;
     const step = now => { const q = Math.min(1, (now - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; draw(e); if (q < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step); };
   let seen = false;
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !seen) { seen = true; play(); } else if (!en.isIntersecting && en.boundingClientRect.top > 0) { seen = false; cancelAnimationFrame(raf); draw(0); } }), { threshold: .6 });
-  const init = () => { try { readInk(); prep(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; } catch (e) { ink = null; } draw(seen ? 1 : 0); };
-  document.fonts.ready.then(() => { init(); io.observe(el); }); addEventListener('resize', init);
+  const init = () => { try { readInk(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; build(); } catch (e) { track = null; } draw(seen ? 1 : 0); };
+  document.fonts.ready.then(() => { init(); io.observe(el); }); document.fonts.addEventListener("loadingdone", init); addEventListener("resize", init);
 }
 // 02 첫 화면 글자
 const h2 = document.querySelector('[data-hero2]');
