@@ -271,6 +271,16 @@ img.rv-z{transform:scale(1.06);transition:opacity 1.2s ease,transform 1.6s cubic
 <body>
 <a id="pf-back" href="index.html#works" aria-label="포트폴리오로 돌아가기"><span aria-hidden="true">←</span>Portfolio</a>
 
+<link rel="stylesheet" href="intro.css?v=1">
+<section id="pi" aria-label="프로젝트 소개" style="--pi-bg:#edf2fa;--pi-fg:#111;--pi-ac:#0A7CFF">
+  <div class="pi-top"><a href="index.html#works">← Portfolio</a><span>ICON REDESIGN</span><span>( 01 )</span></div>
+  <p class="pi-t">하나의 언어로 말하는<br><i>(</i> <b>아이콘</b> <i>)</i></p>
+  <div class="pi-g">
+    <div class="pi-a"><p class="pi-k">Scope</p><ul><li>Icon System</li><li>UI Redesign</li></ul></div>
+    <p class="pi-d">오늘의집은 콘텐츠부터 쇼핑, 시공까지 아우르는 라이프스타일 앱입니다. 라인과 3D 스타일이 섞여 있던 아이콘을 하나의 그리드와 세 가지 블루로 정리해, 17개의 아이콘이 같은 언어로 읽히는 시스템으로 다시 설계했습니다.</p>
+  </div>
+</section>
+<script src="intro.js?v=1"></script>
 <!-- 1 cover -->
 <section class="cover">
   <div class="cv-top"><span>UI/UX Design</span><span>Icon System Redesign</span><span>2026</span></div>
@@ -410,5 +420,5 @@ var els=[].slice.call(document.querySelectorAll(sel));var seen=new Set();
 els.forEach(function(e){if(seen.has(e))return;for(var p=e.parentElement;p;p=p.parentElement){if(seen.has(p))return}seen.add(e);e.classList.add('rv');if(e.tagName=='IMG'&&e.classList.contains('mk-img'))e.classList.add('rv-z');
 var sib=[].slice.call(e.parentElement.children).filter(function(x){return x.matches(sel)});var i=sib.indexOf(e);e.style.transitionDelay=(Math.min(i,8)*70)+'ms'});
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
-seen.forEach(function(e){io.observe(e)});setTimeout(function(){seen.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io.unobserve(e)}})},150)})()</script><script>(function(){function f(){document.body.style.zoom=(window.innerWidth/1440)}f();addEventListener("resize",f)})()</script></body>
+seen.forEach(function(e){io.observe(e)});setTimeout(function(){seen.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io.unobserve(e)}})},150)})()</script><script>(function(){function f(){var z=window.innerWidth/1440;document.body.style.zoom=z;document.getElementById("pi").style.zoom=1/z}f();addEventListener("resize",f)})()</script></body>
 </html>
