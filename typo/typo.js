@@ -63,6 +63,19 @@ if (dots) {
   const draw = () => d.forEach((e, j) => e.classList.toggle('off', !S[i].includes(j)));
   draw(); if (!still) setInterval(() => { i = (i + 1) % S.length; draw(); }, 1000);
 }
+// 04 전구: 화면 아래에서 올라오는 동안 회색 도형이 하나씩 색으로 바뀐다
+const bulb = document.querySelector('[data-bulb]');
+if (bulb) {
+  const ps = $('path', bulb); let wait = false;
+  const fill = () => {
+    wait = false;
+    const r = bulb.getBoundingClientRect(), mid = r.top + r.height / 2, h = innerHeight;
+    const p = Math.min(1, Math.max(0, (h * .95 - mid) / (h * .4)));
+    ps.forEach((e, i) => e.classList.toggle('lit', i < Math.round(p * ps.length)));
+  };
+  const ask = () => { if (!wait) { wait = true; requestAnimationFrame(fill); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); fill();
+}
 // 05 첫 화면
 const h5 = document.querySelector('[data-hero5]');
 if (h5) { const t = setTimeout(() => h5.classList.add('on'), still ? 0 : 1400); h5.onclick = () => { clearTimeout(t); h5.classList.toggle('on'); }; }
