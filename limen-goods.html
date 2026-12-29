@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiMEN Goods · Cho Gayeon Portfolio</title>
+<link rel="stylesheet" href="intro.css?v=3">
+<style>
+@font-face{font-family:N;src:url(typo/fonts/NotoSansKR-500.woff2) format("woff2");font-display:swap}
+html{background:#16131c;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#16131c;color:#eae7ef;font-family:"PI Pretendard",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+.pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;gap:8px}
+.pill a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#111;font:600 14px/1 "PI Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;white-space:nowrap;text-decoration:none;border:1px solid rgba(0,0,0,.1);box-shadow:0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pill a:hover,.pill a:focus-visible{background:#111;color:#fff}
+.pill span{font-size:17px}
+#goods{padding:clamp(72px,10.4vw,200px) clamp(20px,6.25vw,120px) clamp(110px,9vw,180px)}
+#goods p,#goods h1,#goods figure{margin:0}
+.g-l{font-size:clamp(12px,.84vw,15px);color:#aaa2b5}
+.g-h{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:end;margin:clamp(28px,3.6vw,69px) 0 clamp(44px,5.8vw,112px)}
+.g-h h1{font:500 clamp(28px,2.92vw,56px)/1.4 N,"PI Pretendard",sans-serif;letter-spacing:-.03em}
+.g-h p{font-size:clamp(15px,1.18vw,22px);line-height:1.75;color:#b9b2c6;padding-left:clamp(0px,4vw,80px);text-wrap:pretty}
+.g-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,58px) clamp(12px,1.4vw,26px)}
+figure{grid-column:span 3}
+figure>div{aspect-ratio:9/10;background:#211c2c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+figure img{display:block;width:auto;height:auto;max-width:86%;max-height:86%}
+figure.f img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+figure.p{grid-column:span 2}figure.p>div,figure.t>div{aspect-ratio:auto;background:none}figure.p img,figure.t img{width:100%;max-width:none;max-height:none}figure.t{grid-column:1/-1}
+figure.q>div{aspect-ratio:1337/1176}
+figure.w{grid-column:1/-1}figure.w>div{aspect-ratio:21/11}
+figure.s>div{aspect-ratio:7/5}figure.c>div{background:#cdc6e6}figure.c img{max-width:62%}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:clamp(13px,.98vw,18px);color:#cfc8dc}
+figcaption span+span{color:#9a91a9}
+@media (max-width:760px){.pill{bottom:12px}.pill a{height:36px;font-size:12px;padding:0 13px 0 10px}.g-h{grid-template-columns:1fr;row-gap:20px}.g-h p{padding:0}.g-g{grid-template-columns:1fr}figure,figure.p,figure.t,figure.w{grid-column:auto}figure.w>div{aspect-ratio:5/3}}
+</style>
+</head>
+<body>
+<section id="goods" aria-labelledby="goods-t">
+  <p class="g-l">OUR GOODS / 전시 굿즈</p>
+  <div class="g-h"><h1 id="goods-t">전시의 장면을,<br>손에 남기다.</h1><p>반딧불이와 나방, 거미와 군중. 전시에서 마주한 장면을 포스터와 티켓, 엽서와 스티커에 옮겨 관람이 끝난 뒤에도 LIMEN의 질문이 이어지도록 했습니다.</p></div>
+  <div class="g-g">
+    <figure class="p"><div><img src="assets/limen-goods/poster-flow.webp?v=2" width="1400" height="1978" alt="LiMEN 포스터 FLOW" loading="lazy" decoding="async"></div><figcaption><span>포스터</span><span lang="en">Flow</span></figcaption></figure>
+    <figure class="p"><div><img src="assets/limen-goods/poster-awareness.webp?v=2" width="1400" height="1979" alt="LiMEN 포스터 AWARENESS" loading="lazy" decoding="async"></div><figcaption><span>포스터</span><span lang="en">Awareness</span></figcaption></figure>
+    <figure class="p"><div><img src="assets/limen-goods/poster-choice.webp?v=2" width="1400" height="1979" alt="LiMEN 포스터 CHOICE" loading="lazy" decoding="async"></div><figcaption><span>포스터</span><span lang="en">Choice</span></figcaption></figure>
+    <figure class=""><div><img src="assets/limen-goods/poster-interspace.webp?v=2" width="1400" height="1945" alt="LiMEN 포스터 INTERSPACE" loading="lazy" decoding="async"></div><figcaption><span>포스터</span><span lang="en">Interspace</span></figcaption></figure>
+    <figure class=""><div><img src="assets/limen-goods/poster-limen.webp" width="1400" height="2051" alt="LiMEN 포스터" loading="lazy" decoding="async"></div><figcaption><span>포스터</span><span lang="en">LiMEN</span></figcaption></figure>
+    <figure class="t"><div><img src="assets/limen-goods/ticket.webp?v=2" width="2600" height="965" alt="LiMEN 전시 티켓" loading="lazy" decoding="async"></div><figcaption><span>티켓</span><span lang="en">Ticket</span></figcaption></figure>
+    <figure class="f"><div><img src="assets/limen-goods/banner.webp" width="1199" height="1312" alt="LiMEN 배너" loading="lazy" decoding="async"></div><figcaption><span>배너</span><span lang="en">Banner</span></figcaption></figure>
+    <figure class=""><div><img src="assets/limen-goods/flyer.webp" width="1061" height="1483" alt="LiMEN 전단지" loading="lazy" decoding="async"></div><figcaption><span>전단지</span><span lang="en">Flyer</span></figcaption></figure>
+    <figure class="w"><div><img src="assets/limen-goods/leaflet.webp?v=2" width="3358" height="1723" alt="LiMEN 리플렛 표지와 안쪽 면" loading="lazy" decoding="async"></div><figcaption><span>리플렛</span><span lang="en">Leaflet</span></figcaption></figure>
+    <figure class="q"><div><img src="assets/limen-goods/postcard.webp" width="1152" height="1221" alt="LiMEN 엽서" loading="lazy" decoding="async"></div><figcaption><span>엽서</span><span lang="en">Postcard</span></figcaption></figure>
+    <figure class="f q"><div><img src="assets/limen-goods/sticker.webp" width="1337" height="1176" alt="LiMEN 스티커" loading="lazy" decoding="async"></div><figcaption><span>스티커</span><span lang="en">Sticker</span></figcaption></figure>
+    <figure class="s"><div><img src="assets/limen-goods/badge.webp" width="1205" height="933" alt="LiMEN 핀 배지" loading="lazy" decoding="async"></div><figcaption><span>핀 배지</span><span lang="en">Pin badge</span></figcaption></figure>
+    <figure class="s c"><div><img src="assets/limen-goods/card.webp" width="1012" height="567" alt="LiMEN 명함" loading="lazy" decoding="async"></div><figcaption><span>명함</span><span lang="en">Business card</span></figcaption></figure>
+  </div>
+</section>
+<nav class="pill" aria-label="바로가기"><a href="limen.html"><span aria-hidden="true">←</span>LiMEN</a></nav>
+</body>
+</html>
