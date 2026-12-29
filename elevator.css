@@ -104,8 +104,8 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
   .works-footer.contact { grid-template-rows: auto 1fr auto auto auto; }
 }
 /* These thumbnails show whole, at their own ratio, so devices and lettering are not cropped. */
-.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot { aspect-ratio: auto; }
-.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"]) .work-shot img { height: auto; }
+.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"], [data-project="choux"]) .work-shot { aspect-ratio: auto; }
+.work-group:is([data-project="typo"], [data-project="tmem"], [data-project="limen"], [data-project="freitag"], [data-project="choux"]) .work-shot img { height: auto; }
 
 /* All text on the main page uses Pretendard. */
 [lang="en"], [lang="en"] button, .work-board, .contact { font-family: var(--mono-text); }
@@ -122,6 +122,7 @@ html { scroll-padding-top: calc(6rem + var(--floor-bar)); }
 .work-group[data-project="rhythm"]  { margin-block-start: clamp(16rem, 34vw, 40rem); }
 .work-group[data-project="limen"]   { width: 90%; margin-block-start: clamp(20rem, 44vw, 50rem); }
 .work-group[data-project="freitag"] { width: 82%; margin: clamp(17rem, 36vw, 42rem) 0 0 6%; }
+.work-group[data-project="choux"]   { width: 84%; margin: clamp(16rem, 34vw, 40rem) 0 0 8%; }
 @media (max-width: 780px) {
   .work-col:nth-child(2) { padding-block-start: 0; }
   .work-group[data-project] { width: 100%; margin: 6rem 0 0; }
