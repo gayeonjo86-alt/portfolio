@@ -81,14 +81,37 @@ if (el) {
     let want = p * L;
     for (let n = 0; n < seg.length; n++) { if (want <= seg[n] || n === seg.length - 1) { const q = Math.min(1, want / seg[n]), A = pts[n], B = pts[n + 1];
       return [A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, Math.atan2(B[1] - A[1], B[0] - A[0])]; } want -= seg[n]; } };
-  const draw = p => { if (!ink) return;
-    sq.forEach((e, j) => { const [px, py, a0] = at(PATH[j], p), [x, y, t, a] = snap(j, px, py, a0), s = t + 1;
-      e.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;transition:none;transform-origin:50% 50%;transform:rotate(${a}rad)`; }); };
-  const prog = () => { if (still) return .5; const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * .8))); };
-  let tick = false; const upd = () => { tick = false; draw(prog()); };
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-  const init = () => { try { readInk(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; } catch (e) { ink = null; } upd(); };
-  document.fonts.ready.then(init); addEventListener('resize', init);
+  // 파란 사각형을 캔버스에 그리고 글자 모양으로 잘라서, 획 폭에 꼭 맞고 흰 틈이 남지 않게 한다
+  const cv = document.createElement('canvas'); cv.className = 'sqc'; cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
+  el.append(cv); sq.forEach(e => e.style.display = 'none');
+  let glyphs = null, R = 2;
+  const paintText = (x, W, H) => {
+    const t = el.querySelector('.t116'), box = el.getBoundingClientRect(), k = box.width / W || 1, cs = getComputedStyle(t);
+    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
+    const m = x.measureText('코'), node = t.firstChild, rg = document.createRange();
+    for (let n = 0; n < node.length; n++) { rg.setStart(node, n); rg.setEnd(node, n + 1); const r = rg.getBoundingClientRect();
+      x.fillText(node.data[n], (r.left - box.left) / k, (r.top - box.top) / k + m.fontBoundingBoxAscent); }
+  };
+  const prep = () => { const W = el.offsetWidth, H = el.offsetHeight; R = Math.min(3, (devicePixelRatio || 1) * (el.getBoundingClientRect().width / W || 1)) || 2;
+    cv.width = Math.round(W * R); cv.height = Math.round(H * R);
+    glyphs = document.createElement('canvas'); glyphs.width = cv.width; glyphs.height = cv.height;
+    const g = glyphs.getContext('2d'); g.scale(R, R); paintText(g, W, H); };
+  const draw = p => { if (!ink || !glyphs) return; const x = cv.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, cv.width, cv.height);
+    x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#628bff';
+    PATH.forEach((pts, j) => { const [px, py, a0] = at(pts, p), [cx, cy, t, a] = snap(j, px, py, a0), s = t;
+      x.save(); x.translate(cx, cy); x.rotate(a); x.fillRect(-s / 2, -s, s, s * 2); x.restore(); });
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(glyphs, 0, 0); x.globalCompositeOperation = 'source-over'; };
+  // 화면에 들어오면 처음부터 끝까지 한 번 재생한다
+  let raf = 0;
+  const play = () => { cancelAnimationFrame(raf); if (still) { draw(1); return; } const t0 = performance.now(), D = 2600;
+    const step = now => { const q = Math.min(1, (now - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; draw(e); if (q < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); };
+  let seen = false;
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !seen) { seen = true; play(); } else if (!en.isIntersecting && en.boundingClientRect.top > 0) { seen = false; cancelAnimationFrame(raf); draw(0); } }), { threshold: .6 });
+  const init = () => { try { readInk(); prep(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; } catch (e) { ink = null; } draw(seen ? 1 : 0); };
+  document.fonts.ready.then(() => { init(); io.observe(el); }); addEventListener('resize', init);
 }
 // 02 첫 화면 글자
 const h2 = document.querySelector('[data-hero2]');
