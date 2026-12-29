@@ -41,6 +41,7 @@ a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero img{position:absolute;height:71%;width:auto;left:50%;transform:translateX(-50%);bottom:1%}
 
 .about .two>div{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,76px)}
+.deal{aspect-ratio:3/2}
 .about ol{list-style:none}
 .about li{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;padding:.32em 0;line-height:1.5}
 .about li i{font-style:normal;color:var(--blue);font-feature-settings:"lnum"}
@@ -138,7 +139,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
 <section class="sec about"><div class="two">
   <div>
     <h2><span>VIRTUAL</span><span>ARTIST IP</span></h2>
-    <img loading="lazy" src="img/cards.jpg?v=3" width="1080" height="720" alt="CHOUX 명함을 내미는 세 사람의 손">
+    <video class="deal" src="img/cards.mp4" poster="img/cards.jpg?v=3" data-start="img/cards-start.jpg" width="1080" height="720" preload="none" muted loop playsinline aria-label="CHOUX 명함을 차례로 내미는 세 사람의 손"></video>
   </div>
   <div>
     <ol>
@@ -202,8 +203,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   document.getElementById('views').innerHTML = Object.keys(names).flatMap(n => [1,2,3,4].map(i =>
     `<img loading="lazy" src="img/${n}-${i}.jpg?v=3" width="553" height="691" alt="${names[n]} ${view[i]}">`)).join('');
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // the still photo stays as the picture wherever the film cannot run
+  const deal = document.querySelector('.deal'), photo = deal.poster;
+  if (!calm) deal.poster = deal.dataset.start;
   const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause();
+    if (e.isIntersecting && !calm) e.target.play().catch(err => { if (e.target === deal && err.name === 'NotAllowedError') deal.poster = photo; }); else e.target.pause();
   }), {threshold: .1});
   for (const v of document.querySelectorAll('video')) { if (calm) v.controls = true; seen.observe(v); }
 }
