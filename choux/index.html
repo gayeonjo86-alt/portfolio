@@ -37,6 +37,7 @@ a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero .by{position:absolute;z-index:1;inset:clamp(20px,2.2vw,42px) var(--g) auto;display:flex;justify-content:space-between;font:500 clamp(17px,1.35vw,25px)/1.2 Cormorant,serif}
 .hero h1{position:absolute;inset:12% var(--g) auto}
 .hero h1 svg,.last svg{display:block;width:100%;height:auto;overflow:visible}
+.hero h1 path{transform-box:fill-box;transform-origin:50% 100%}
 .hero img{position:absolute;height:71%;width:auto;left:50%;transform:translateX(-50%);bottom:1%}
 
 .about .two>div{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,76px)}
@@ -103,9 +104,36 @@ footer p{color:#b9bccd}
 <script src="../intro.js?v=2"></script>
 <section class="hero">
   <div class="by"><span>JOIEJO</span><span>Virtual Artist Project</span></div>
-  <h1><svg role="img" aria-label="CHOUX" viewBox="68 148 1150 233" fill="currentColor"><path d="M277,165L292,233L287,234C275,188 243,154 197,154C140,154 104,199 104,262C104,326 146,371 204,371C245,371 275,346 291,303L296,305C281,351 244,378 188,378C117,378 68,328 68,262C68,196 119,148 191,148C222,148 248,156 266,173ZM296,155H358V158Q342,159 342,173V354Q342,368 358,369V372H296V369Q312,368 312,354V173Q312,159 296,158ZM448,155H510V158Q494,159 494,173V354Q494,368 510,369V372H448V369Q464,368 464,354V173Q464,159 448,158ZM340,258.5H466V263.5H340ZM768,155H838V158Q815,159 815,173V300C815,346 840,372 886,372C935,372 963,343 963,296V173Q963,159 937,158V155H995V158Q970,159 970,173V297C970,350 938,381 882,381C820,381 785,350 785,296V173Q785,159 768,158ZM970,155H1046V158Q1022,160 1031,173L1183,354Q1196,369 1218,369V372H1141V369Q1161,367 1149,354L986,164Q981,158 970,158ZM1145,155H1212V158Q1188,160 1174,174L1012,354Q1003,367 1033,369V372H964V369Q985,367 999,354L1161,174Q1170,160 1145,158Z"/><path fill-rule="evenodd" d="M637,148C710,148 765,197 765,264C765,332 711,381 638,381C565,381 510,332 510,264C510,197 564,148 637,148ZM633,153C580,153 545,196 545,256C545,323 586,376 643,376C695,376 730,333 730,272C730,206 690,153 633,153Z"/></svg></h1>
+  <h1 id="drop"><svg role="img" aria-label="CHOUX" viewBox="68 148 1150 233" fill="currentColor"><path d="M277,165L292,233L287,234C275,188 243,154 197,154C140,154 104,199 104,262C104,326 146,371 204,371C245,371 275,346 291,303L296,305C281,351 244,378 188,378C117,378 68,328 68,262C68,196 119,148 191,148C222,148 248,156 266,173Z"/><path d="M296,155H358V158Q342,159 342,173V354Q342,368 358,369V372H296V369Q312,368 312,354V173Q312,159 296,158ZM448,155H510V158Q494,159 494,173V354Q494,368 510,369V372H448V369Q464,368 464,354V173Q464,159 448,158ZM340,258.5H466V263.5H340Z"/><path fill-rule="evenodd" d="M637,148C710,148 765,197 765,264C765,332 711,381 638,381C565,381 510,332 510,264C510,197 564,148 637,148ZM633,153C580,153 545,196 545,256C545,323 586,376 643,376C695,376 730,333 730,272C730,206 690,153 633,153Z"/><path d="M768,155H838V158Q815,159 815,173V300C815,346 840,372 886,372C935,372 963,343 963,296V173Q963,159 937,158V155H995V158Q970,159 970,173V297C970,350 938,381 882,381C820,381 785,350 785,296V173Q785,159 768,158Z"/><path d="M970,155H1046V158Q1022,160 1031,173L1183,354Q1196,369 1218,369V372H1141V369Q1161,367 1149,354L986,164Q981,158 970,158ZM1145,155H1212V158Q1188,160 1174,174L1012,354Q1003,367 1033,369V372H964V369Q985,367 999,354L1161,174Q1170,160 1145,158Z"/></svg></h1>
   <img src="img/trio.webp?v=3" width="1122" height="1402" alt="여우, 토끼, 사슴 가면을 쓰고 나란히 선 CHOUX 세 멤버">
 </section>
+<script>
+// The cover letters drop in one by one and land with a thud whenever the cover comes into view.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const title = document.getElementById('drop'), trio = document.querySelector('.hero img');
+  const gap = 140, length = 1000, landing = .48;
+  const parts = [...title.querySelectorAll('path')].flatMap((letter, i) => [
+    letter.animate([
+      {transform: 'translateY(-240%)', easing: 'cubic-bezier(.6,0,1,.65)'},
+      {transform: 'translateY(0) scale(1,1)', offset: landing, easing: 'ease-out'},
+      {transform: 'translateY(0) scale(1.05,.84)', offset: landing + .07, easing: 'ease-out'},
+      {transform: 'translateY(-6%) scale(.985,1.03)', offset: landing + .22, easing: 'ease-in'},
+      {transform: 'translateY(0) scale(1.012,.965)', offset: landing + .36, easing: 'ease-out'},
+      {transform: 'none'}
+    ], {duration: length, delay: i * gap, fill: 'both'}),
+    // each landing jolts the three figures
+    trio.animate([{translate: '0 0'}, {translate: '0 .9%', offset: .25}, {translate: '0 -.35%', offset: .6}, {translate: '0 0'}],
+      {duration: 230, delay: i * gap + length * landing, composite: 'add'})
+  ]);
+  const rewind = () => parts.forEach(a => { a.pause(); a.currentTime = 0; });
+  let ready = true;
+  rewind();
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { rewind(); ready = true; }
+    else if (ready && e.intersectionRatio >= .6) { ready = false; parts.forEach(a => a.play()); }
+  }, {threshold: [0, .6]}).observe(title);
+}
+</script>
 
 <section class="sec about"><div class="two">
   <div>
