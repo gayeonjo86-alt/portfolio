@@ -6,10 +6,11 @@
 <title>LiMEN · Cho Gayeon Portfolio</title>
 <style>
 @font-face{font-family:N;src:url(typo/fonts/NotoSansKR-500.woff2) format("woff2");font-display:swap}
-html{scroll-snap-type:y proximity;background:#16131c}
+html{scroll-snap-type:y mandatory;background:#16131c}
 *{box-sizing:border-box}
 body{margin:0;background:#16131c;color:#eae7ef;font-family:"PI Pretendard",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
-#site{display:block;width:100%;height:100vh;height:100dvh;border:0;background:#000;scroll-snap-align:start}
+#site{display:block;width:100%;height:100vh;height:100dvh;border:0;background:#000;scroll-snap-align:start;scroll-snap-stop:always}
+#pi{scroll-snap-align:start}
 .pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;gap:8px}
 .pill a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#111;font:600 14px/1 "PI Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;white-space:nowrap;text-decoration:none;border:1px solid rgba(0,0,0,.1);box-shadow:0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill a:hover,.pill a:focus-visible{background:#111;color:#fff}
@@ -33,7 +34,7 @@ figcaption span+span{color:#9a91a9}
 </style>
 </head>
 <body>
-<link rel="stylesheet" href="intro.css?v=1">
+<link rel="stylesheet" href="intro.css?v=2">
 <section id="pi" aria-label="프로젝트 소개" style="--pi-bg:#000;--pi-fg:#f1f0f7;--pi-ac:#B4A9F2">
   <div class="pi-top"><a href="index.html#works">← Portfolio</a><span>LiMEN</span><span>( 05 )</span></div>
   <p class="pi-t">현실과 꿈 사이의<br><i>(</i> <b>선택</b> <i>)</i></p>
@@ -43,7 +44,7 @@ figcaption span+span{color:#9a91a9}
     <p class="pi-d">LiMEN은 ‘내가 고른 방향은 정말 나만의 선택일까?’를 묻는 참여형 미디어 전시입니다. 관객의 움직임에 빛과 영상이 반응하는 다섯 장면을 지나며, 익숙한 흐름을 멈추고 나의 선택을 돌아보게 합니다.</p>
   </div>
 </section>
-<script src="intro.js?v=1"></script>
+<script src="intro.js?v=2"></script>
 <iframe id="site" src="https://snooze.design/limen/" title="LiMEN 프로젝트 사이트" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <section id="goods" aria-labelledby="goods-t">
   <p class="g-l">OUR GOODS / 전시 굿즈</p>

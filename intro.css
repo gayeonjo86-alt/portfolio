@@ -10,8 +10,11 @@
 #pi .pi-top span{grid-column:5/11}
 #pi .pi-top span+span{grid-column:11/13;text-align:right}
 #pi .pi-t{font-size:clamp(38px,6.39vw,122px);line-height:1.16;font-weight:300;letter-spacing:-.045em;color:inherit;margin:clamp(64px,7.8vw,150px) 0 clamp(80px,11.1vw,214px) -.04em;max-width:none}
-#pi .pi-t i{font-weight:200;letter-spacing:0}
-#pi .pi-t b{font-weight:600;color:var(--pi-ac)}
+#pi .pi-t i{font-weight:inherit;letter-spacing:0}
+#pi .pi-t b{font-weight:inherit;color:var(--pi-ac)}
+#pi .pi-t b.is-typing::after{content:"";display:inline-block;width:.045em;height:.86em;margin-left:.08em;vertical-align:-.08em;background:currentColor;animation:pi-caret .9s steps(1) infinite}
+@keyframes pi-caret{50%{opacity:0}}
+#pi .pi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #pi .pi-a{grid-column:1/5}#pi .pi-c{grid-column:5/7}#pi .pi-d{grid-column:7/13}
 #pi .pi-k{font-size:clamp(13px,1.11vw,20px);line-height:1.4;font-weight:500;letter-spacing:0;color:inherit;opacity:.72;margin-bottom:.75em}
 #pi ul{list-style:none}
