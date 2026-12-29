@@ -36,78 +36,36 @@ if (glyph && !still) { const g = ['가', 'Aa', 'あ']; let i = 0;
   setInterval(() => { glyph.classList.add('off'); setTimeout(() => { glyph.textContent = g[i = (i + 1) % 3]; glyph.classList.remove('off'); }, 350); }, 1900); }
 const el = document.querySelector('[data-eleph]');
 if (el) {
-  // 사각형은 늘 획 두께와 같은 크기로, 스크롤에 맞춰 획을 따라 움직인다
-  const PATH = [[[53,107],[220,107],[216,226]],[[20,300],[253,300]],[[320,113],[344,117],[341,187],[325,250]],[[513,80],[513,333]],[[616,107],[719,107],[719,195],[629,195],[629,266],[757,257]],[[806,333],[806,80]]];
-  const sq = $('.sq', el); let ink = null;
-  const readInk = () => {
-    const t = el.querySelector('.t116'), W = el.offsetWidth, H = el.offsetHeight;
-    const box = el.getBoundingClientRect(), k = box.width / W || 1;
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d'), cs = getComputedStyle(t);
-    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
-    const m = x.measureText('코'); const node = t.firstChild, rg = document.createRange();
-    for (let n = 0; n < node.length; n++) {
-      rg.setStart(node, n); rg.setEnd(node, n + 1); const r = rg.getBoundingClientRect();
-      x.fillText(node.data[n], (r.left - box.left) / k, (r.top - box.top) / k + m.fontBoundingBoxAscent);
-    }
-    const d = x.getImageData(0, 0, W, H).data;
-    ink = (px, py) => { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < W && py < H && d[(py * W + px) * 4 + 3] > 127; };
-  };
-  const run = (x, y, a) => { const dx = Math.cos(a), dy = Math.sin(a); let f = 0, b = 0;
-    while (f < 120 && ink(x + dx * (f + 1), y + dy * (f + 1))) f++;
-    while (b < 120 && ink(x - dx * (b + 1), y - dy * (b + 1))) b++;
-    return [f + b + 1, (f - b) / 2]; };
-  const near = (x, y) => { if (ink(x, y)) return [x, y];
-    for (let r = 1; r < 60; r++) for (let s = 0; s < 24; s++) { const a = s * Math.PI / 12, nx = x + r * Math.cos(a), ny = y + r * Math.sin(a); if (ink(nx, ny)) return [nx, ny]; }
-    return [x, y]; };
-  // 경로 방향에 수직인 단면으로 획 가운데를 찾고, 모든 사각형을 같은 획 두께(T)로 그린다
-  let T = 0; const mem = [];
-  const snap = (j, x, y, a) => {
-    [x, y] = near(x, y);
-    let best = null;
-    const axis = Math.abs(Math.sin(a)) < .04 || Math.abs(Math.cos(a)) < .04;
-    for (const d of axis ? [0] : [0, 3, -3, 6, -6, 9, -9, 12, -12, 15, -15, 18, -18, 22, -22]) { const n = a + Math.PI / 2 + d * Math.PI / 180, [L, o] = run(x, y, n); if (!best || L < best[0] - 1.5) best = [L, o, n]; }
-    const ok = best[0] > T * .6 && best[0] < T * 1.45;
-    if (ok) mem[j] = { o: best[1], s: best[0], r: best[2] - Math.PI / 2 }; else if (!mem[j]) mem[j] = { o: 0, s: T, r: a };
-    const m = mem[j], ang = ok ? m.r : a, n = ang + Math.PI / 2, oo = ok ? best[1] : m.o;
-    x += Math.cos(n) * oo; y += Math.sin(n) * oo;
-    const ux = Math.cos(ang), uy = Math.sin(ang), half = m.s / 2; let g = 0, h = 0;
-    while (g < m.s && ink(x + ux * (g + 1), y + uy * (g + 1))) g++; while (h < m.s && ink(x - ux * (h + 1), y - uy * (h + 1))) h++;
-    if (g < half && h >= half) { x -= ux * (half - g); y -= uy * (half - g); } else if (h < half && g >= half) { x += ux * (half - h); y += uy * (half - h); }
-    return [x, y, m.s, ang];
-  };
-  const at = (pts, p) => { const seg = []; let L = 0;
-    for (let n = 1; n < pts.length; n++) { const l = Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]); seg.push(l); L += l; }
-    let want = p * L;
-    for (let n = 0; n < seg.length; n++) { if (want <= seg[n] || n === seg.length - 1) { const q = Math.min(1, want / seg[n]), A = pts[n], B = pts[n + 1];
-      return [A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, Math.atan2(B[1] - A[1], B[0] - A[0])]; } want -= seg[n]; } };
-  // 경로를 미리 촘촘히 계산하고 부드럽게 다듬어 둔 뒤, 재생할 때는 transform만 바꾼다
-  // 사각형은 크기가 변하지 않는 정사각형이라 움직이는 동안 찌그러지지 않는다
-  const N = 240; let track = null;
-  const build = () => {
-    mem.length = 0;
-    track = PATH.map((pts, j) => {
-      const raw = []; for (let n = 0; n <= N; n++) { const [px, py, a0] = at(pts, n / N); raw.push(snap(j, px, py, a0)); }
-      for (let n = 1; n < raw.length; n++) { let d = raw[n][3] - raw[n - 1][3]; while (d > Math.PI / 4) { raw[n][3] -= Math.PI / 2; d -= Math.PI / 2; } while (d < -Math.PI / 4) { raw[n][3] += Math.PI / 2; d += Math.PI / 2; } }
-      const sm = raw.map((_, n) => { let sx = 0, sy = 0, sa = 0, c = 0; for (let m = Math.max(0, n - 3); m <= Math.min(N, n + 3); m++) { sx += raw[m][0]; sy += raw[m][1]; sa += raw[m][3]; c++; } return [sx / c, sy / c, sa / c]; });
-      const ts = raw.map(r => r[2]).sort((p, q) => p - q), size = ts[ts.length >> 1] + 2;
-      return { sm, size };
-    });
-    sq.forEach((e, j) => { const s = track[j].size; e.style.cssText = `left:0;top:0;width:${s}px;height:${s}px;transition:none;will-change:transform;transform-origin:50% 50%`; });
-  };
-  const draw = p => { if (!track) return; const f = p * N, i0 = Math.floor(f), i1 = Math.min(N, i0 + 1), q = f - i0;
-    sq.forEach((e, j) => { const { sm, size } = track[j], A = sm[i0], B = sm[i1];
-      const x = A[0] + (B[0] - A[0]) * q - size / 2, y = A[1] + (B[1] - A[1]) * q - size / 2, r = A[2] + (B[2] - A[2]) * q;
-      e.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}rad)`; }); };
-  // 화면에 들어오면 처음부터 끝까지 한 번 재생한다
-  let raf = 0;
-  const play = () => { cancelAnimationFrame(raf); if (still) { draw(1); return; } const t0 = performance.now(), D = 3000;
-    const step = now => { const q = Math.min(1, (now - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; draw(e); if (q < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step); };
-  let seen = false;
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !seen) { seen = true; play(); } else if (!en.isIntersecting && en.boundingClientRect.top > 0) { seen = false; cancelAnimationFrame(raf); draw(0); } }), { threshold: .6 });
-  const init = () => { try { readInk(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; build(); } catch (e) { track = null; } draw(seen ? 1 : 0); };
-  document.fonts.ready.then(() => { init(); io.observe(el); }); document.fonts.addEventListener("loadingdone", init); addEventListener("resize", init);
+  // Figma 원본 그대로: 글자는 Figma에서 뽑은 윤곽선(SVG), 사각형은 세 상태의 좌표.
+  // 화면에 도착하면 1 → 2 → 3 순서로 움직이고, 위치·회전·크기를 transform으로만 바꿔 부드럽게 재생한다.
+  const S = [
+    [[608,93,32,32],[314,98,32,32],[41,93,32,32],[232,284,32,32],[494,309,40,40],[785,309,40,40]],
+    [[699,93,41,32],[358,98,32,32],[207,92,32,32],[141,283,32,33],[494,185,40,40],[785,185,40,40]],
+    [[699,169,41,32],[320.258,239.273,38.876,32,36.9475],[194.006,211,39.154,35.991,11.2247],[9,284,32,32],[494,309,40,40],[785,69,40,40]]];
+  const D = 'M40.5 92.7H215.7V124.8H40.5V92.7ZM12 283.5H263.4V315.6H12V283.5ZM199.5 92.7H239.1V117.3C239.1 128.5 238.9 140.5 238.5 153.3C238.3 166.1 237.3 180.4 235.5 196.2C233.7 212 230.7 230.1 226.5 250.5L186.9 246.3C193.3 218.1 197 193.6 198 172.8C199 151.8 199.5 133.3 199.5 117.3V92.7ZM206.7 159.6V189.9L37.2 198.9L32.1 165L206.7 159.6ZM101.1 216.9H141.3V295.2H101.1V216.9ZM494.077 69.6H534.277V347.4H494.077V69.6ZM352.477 98.1H389.977C389.977 116.9 389.177 134.8 387.577 151.8C385.977 168.8 383.077 185.1 378.877 200.7C374.877 216.1 368.977 231 361.177 245.4C353.577 259.6 343.777 273.4 331.777 286.8L301.477 263.7C311.677 252.3 320.077 240.8 326.677 229.2C333.277 217.4 338.477 205.1 342.277 192.3C346.077 179.5 348.677 165.8 350.077 151.2C351.677 136.4 352.477 120.3 352.477 102.9V98.1ZM314.377 98.1H367.777V130.2H314.377V98.1ZM429.577 98.1H467.077C467.077 117.9 466.377 137.1 464.977 155.7C463.577 174.1 460.977 191.9 457.177 209.1C453.377 226.1 447.877 242.6 440.677 258.6C433.477 274.6 424.177 289.9 412.777 304.5L380.677 282.9C390.677 269.9 398.777 256.7 404.977 243.3C411.377 229.9 416.377 216 419.977 201.6C423.577 187 426.077 171.6 427.477 155.4C428.877 139 429.577 121.3 429.577 102.3V98.1ZM399.577 98.1H445.477V130.2H399.577V98.1ZM785.353 69.3H825.553V348H785.353V69.3ZM609.253 250.8H633.853C650.253 250.8 665.753 250.6 680.353 250.2C694.953 249.6 709.253 248.7 723.253 247.5C737.253 246.1 751.553 244.1 766.153 241.5L770.353 273.6C747.953 277.6 725.853 280.3 704.053 281.7C682.453 282.9 659.053 283.5 633.853 283.5H609.253V250.8ZM608.653 93H739.753V200.7H649.753V263.1H609.253V169.2H699.253V125.1H608.653V93Z';
+  const txt = el.querySelector('.t116'); if (txt) txt.style.color = 'transparent';
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 858 409'); svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none';
+  const path = document.createElementNS(ns, 'path'); path.setAttribute('d', D); path.setAttribute('fill', '#e8e8e8'); svg.append(path);
+  const rects = S[0].map(() => { const r = document.createElementNS(ns, 'rect'); r.setAttribute('width', 1); r.setAttribute('height', 1); r.setAttribute('fill', '#628bff'); svg.append(r); return r; });
+  $('.sq', el).forEach(e => e.remove()); el.append(svg);
+  const set = (i, ms) => rects.forEach((r, j) => { const [x, y, w, h, a = 0] = S[i][j];
+    r.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1)` : 'none';
+    r.style.transform = `translate(${x}px,${y}px) rotate(${a}deg) scale(${w},${h})`; });
+  rects.forEach(r => { r.style.transformBox = 'view-box'; r.style.transformOrigin = '0 0'; });
+  set(0, 0);
+  let timers = [];
+  const play = () => { timers.forEach(clearTimeout); timers = []; set(0, 0);
+    if (still) { set(2, 0); return; }
+    timers.push(setTimeout(() => set(1, 650), 350));
+    timers.push(setTimeout(() => set(2, 650), 350 + 650 + 450)); };
+  let shown = false;
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !shown) { shown = true; play(); }
+    else if (!en.isIntersecting && en.boundingClientRect.top > 0) { shown = false; timers.forEach(clearTimeout); set(0, 0); }
+  }), { threshold: .55 }).observe(el);
+  el.onclick = play;
 }
 // 02 첫 화면 글자
 const h2 = document.querySelector('[data-hero2]');
