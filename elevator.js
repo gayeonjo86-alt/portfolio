@@ -116,7 +116,7 @@
     const groups = [...track.querySelectorAll('.work-group')];
     const cols = [document.createElement('div'), document.createElement('div')];
     cols.forEach(c => { c.className = 'work-col'; track.append(c); });
-    groups.forEach((g, i) => cols[i % 2].append(g));
+    groups.forEach((g, i) => cols[g.dataset.col ? g.dataset.col - 1 : i % 2].append(g));
     groups.forEach(g => {
       const name = g.querySelector('.work-title').textContent;
       const on = () => { note = name; draw(); }, off = () => { note = ''; draw(); };
