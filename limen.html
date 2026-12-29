@@ -41,7 +41,7 @@ html:has(#film[open]){overflow:hidden}
   </div>
 </section>
 <script src="intro.js?v=2"></script>
-<div id="site" class="is-far"><iframe src="https://snooze.design/limen/" title="LiMEN 프로젝트 사이트" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<div id="site" class="is-far"><iframe title="LiMEN 프로젝트 사이트" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 <dialog id="film" aria-label="LiMEN 전시회 영상">
   <button type="button" id="film-close">닫기 ✕</button>
   <video src="assets/limen-showreel.mp4" poster="assets/limen-showreel-poster.jpg" controls playsinline preload="none"></video>
@@ -55,6 +55,46 @@ html:has(#film[open]){overflow:hidden}
   document.getElementById('film-close').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   d.addEventListener('close',function(){v.pause()});
+})();
+// The LiMEN site keeps every wheel event for its own smooth scrolling, so scrolling up from its top never reached this page.
+// Its HTML is loaded live into the frame with a small bridge that hands the scroll back at the top. If that fails, it is framed as usual.
+(function(){
+  var root='https://snooze.design/limen/',site=document.getElementById('site'),frame=site.querySelector('iframe'),to=null,pos=0,raf=0;
+  function step(){
+    pos+=(to-pos)*.2;
+    if(Math.abs(to-pos)<.6){pos=to;to=null}
+    scrollTo({top:pos,behavior:'instant'});
+    raf=to===null?0:requestAnimationFrame(step);
+  }
+  function move(dy){
+    if(to===null){pos=scrollY;to=pos}
+    to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+dy));
+    if(!raf)raf=requestAnimationFrame(step);
+  }
+  addEventListener('wheel',function(){if(raf){cancelAnimationFrame(raf);raf=0}to=null},{passive:true});
+  function bridge(w){
+    w.addEventListener('wheel',function(e){
+      if(e.ctrlKey||w.document.documentElement.classList.contains('lenis-stopped'))return;
+      if(site.getBoundingClientRect().top>2||(w.scrollY<=1&&e.deltaY<0)){
+        e.preventDefault();e.stopImmediatePropagation();
+        move(e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1));
+      }
+    },{capture:true,passive:false});
+    w.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');
+      if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
+      if(a.getAttribute('href').charAt(0)==='#'){e.preventDefault();return}
+      if(a.href.indexOf(root)===0){e.preventDefault();load(a.href)}
+    });
+  }
+  window.limenBridge=bridge;
+  function load(url){
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+      if(!/<head>/i.test(t))throw 0;
+      frame.srcdoc=t.replace(/<head>/i,'<head><base href="'+url.replace(/"/g,'%22')+'"><script>parent.limenBridge(window)<\/script>');
+    }).catch(function(){frame.removeAttribute('srcdoc');frame.src=url});
+  }
+  load(root);
 })();
 // The embedded site takes the wheel only once it fills the screen, so it never stops half way.
 (function(){
