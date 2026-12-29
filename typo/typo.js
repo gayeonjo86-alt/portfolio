@@ -40,9 +40,42 @@ if (el) {
     [[608,93,32,32],[314,98,32,32],[41,93,32,32],[232,284,32,32],[494,309,40,40],[785,309,40,40]],
     [[699,93,41,32],[358,98,32,32],[207,92,32,32],[141,283,32,33],[494,185,40,40],[785,185,40,40]],
     [[699,169,41,32],[320.3,239.3,38.9,32,36.9],[194,211,39.2,36,11.2],[9,284,32,32],[494,309,40,40],[785,69,40,40]]];
-  const sq = $('.sq', el); let i = 0;
-  const draw = () => sq.forEach((e, j) => { const [x, y, w, h, r = 0] = S[i][j]; e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-origin:0 0;transform:rotate(${r}deg)`; });
+  const sq = $('.sq', el); let i = 0, ink = null;
+  // 글자를 캔버스에 같은 위치로 그려서, 사각형이 획 안에 완전히 들어가는 가장 가까운 자리로 옮긴다
+  const readInk = () => {
+    const t = el.querySelector('.t116'), W = el.offsetWidth, H = el.offsetHeight;
+    const box = el.getBoundingClientRect(), k = box.width / W || 1;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), cs = getComputedStyle(t);
+    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
+    const m = x.measureText('코'); const node = t.firstChild, rg = document.createRange();
+    for (let n = 0; n < node.length; n++) {
+      rg.setStart(node, n); rg.setEnd(node, n + 1); const r = rg.getBoundingClientRect();
+      x.fillText(node.data[n], (r.left - box.left) / k, (r.top - box.top) / k + m.fontBoundingBoxAscent);
+    }
+    const d = x.getImageData(0, 0, W, H).data;
+    ink = (px, py) => { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < W && py < H && d[(py * W + px) * 4 + 3] > 140; };
+  };
+  const inside = (x, y, w, h, r) => {
+    const a = r * Math.PI / 180, cx = Math.cos(a), sn = Math.sin(a);
+    for (let u = 0; u <= 4; u++) for (let v = 0; v <= 4; v++) {
+      const px = 1 + (w - 2) * u / 4, py = 1 + (h - 2) * v / 4;
+      if (!ink(x + px * cx - py * sn, y + px * sn + py * cx)) return false;
+    }
+    return true;
+  };
+  const fit = ([x, y, w, h, r = 0]) => {
+    if (!ink || inside(x, y, w, h, r)) return [x, y];
+    for (let rad = 2; rad <= 90; rad += 2) for (let s = 0; s < 360; s += 10) {
+      const nx = x + rad * Math.cos(s * Math.PI / 180), ny = y + rad * Math.sin(s * Math.PI / 180);
+      if (inside(nx, ny, w, h, r)) return [nx, ny];
+    }
+    return [x, y];
+  };
+  const draw = () => sq.forEach((e, j) => { const [w, h, r = 0] = S[i][j].slice(2); const [x, y] = fit(S[i][j]); e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-origin:0 0;transform:rotate(${r}deg)`; });
   draw(); el.onclick = () => { i = (i + 1) % 3; draw(); };
+  document.fonts.ready.then(() => { try { readInk(); } catch (e) { ink = null; } draw(); });
+  addEventListener('resize', () => { try { readInk(); } catch (e) {} draw(); });
 }
 // 02 첫 화면 글자
 const h2 = document.querySelector('[data-hero2]');
