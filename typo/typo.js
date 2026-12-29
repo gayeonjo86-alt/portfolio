@@ -36,12 +36,9 @@ if (glyph && !still) { const g = ['가', 'Aa', 'あ']; let i = 0;
   setInterval(() => { glyph.classList.add('off'); setTimeout(() => { glyph.textContent = g[i = (i + 1) % 3]; glyph.classList.remove('off'); }, 350); }, 1900); }
 const el = document.querySelector('[data-eleph]');
 if (el) {
-  const S = [
-    [[608,93,32,32],[314,98,32,32],[41,93,32,32],[232,284,32,32],[494,309,40,40],[785,309,40,40]],
-    [[699,93,41,32],[358,98,32,32],[207,92,32,32],[141,283,32,33],[494,185,40,40],[785,185,40,40]],
-    [[699,169,41,32],[320.3,239.3,38.9,32,36.9],[194,211,39.2,36,11.2],[9,284,32,32],[494,309,40,40],[785,69,40,40]]];
-  const sq = $('.sq', el); let i = 0, ink = null;
-  // 글자를 캔버스에 같은 위치로 그려서, 사각형이 획 안에 완전히 들어가는 가장 가까운 자리로 옮긴다
+  // 사각형은 늘 획 두께와 같은 크기로, 스크롤에 맞춰 획을 따라 움직인다
+  const PATH = [[[53,107],[220,107],[216,226]],[[20,300],[253,300]],[[320,113],[344,117],[341,187],[325,250]],[[513,80],[513,333]],[[616,107],[719,107],[719,195],[629,195],[629,266],[757,257]],[[806,333],[806,80]]];
+  const sq = $('.sq', el); let ink = null;
   const readInk = () => {
     const t = el.querySelector('.t116'), W = el.offsetWidth, H = el.offsetHeight;
     const box = el.getBoundingClientRect(), k = box.width / W || 1;
@@ -54,28 +51,44 @@ if (el) {
       x.fillText(node.data[n], (r.left - box.left) / k, (r.top - box.top) / k + m.fontBoundingBoxAscent);
     }
     const d = x.getImageData(0, 0, W, H).data;
-    ink = (px, py) => { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < W && py < H && d[(py * W + px) * 4 + 3] > 140; };
+    ink = (px, py) => { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < W && py < H && d[(py * W + px) * 4 + 3] > 127; };
   };
-  const inside = (x, y, w, h, r) => {
-    const a = r * Math.PI / 180, cx = Math.cos(a), sn = Math.sin(a);
-    for (let u = 0; u <= 4; u++) for (let v = 0; v <= 4; v++) {
-      const px = 1 + (w - 2) * u / 4, py = 1 + (h - 2) * v / 4;
-      if (!ink(x + px * cx - py * sn, y + px * sn + py * cx)) return false;
-    }
-    return true;
+  const run = (x, y, a) => { const dx = Math.cos(a), dy = Math.sin(a); let f = 0, b = 0;
+    while (f < 120 && ink(x + dx * (f + 1), y + dy * (f + 1))) f++;
+    while (b < 120 && ink(x - dx * (b + 1), y - dy * (b + 1))) b++;
+    return [f + b + 1, (f - b) / 2]; };
+  const near = (x, y) => { if (ink(x, y)) return [x, y];
+    for (let r = 1; r < 60; r++) for (let s = 0; s < 24; s++) { const a = s * Math.PI / 12, nx = x + r * Math.cos(a), ny = y + r * Math.sin(a); if (ink(nx, ny)) return [nx, ny]; }
+    return [x, y]; };
+  // 경로 방향에 수직인 단면으로 획 가운데를 찾고, 모든 사각형을 같은 획 두께(T)로 그린다
+  let T = 0; const mem = [];
+  const snap = (j, x, y, a) => {
+    [x, y] = near(x, y);
+    let best = null;
+    const axis = Math.abs(Math.sin(a)) < .04 || Math.abs(Math.cos(a)) < .04;
+    for (const d of axis ? [0] : [0, 3, -3, 6, -6, 9, -9, 12, -12, 15, -15, 18, -18, 22, -22]) { const n = a + Math.PI / 2 + d * Math.PI / 180, [L, o] = run(x, y, n); if (!best || L < best[0] - 1.5) best = [L, o, n]; }
+    const ok = best[0] > T * .6 && best[0] < T * 1.45;
+    if (ok) mem[j] = { o: best[1], s: best[0], r: best[2] - Math.PI / 2 }; else if (!mem[j]) mem[j] = { o: 0, s: T, r: a };
+    const m = mem[j], ang = ok ? m.r : a, n = ang + Math.PI / 2, oo = ok ? best[1] : m.o;
+    x += Math.cos(n) * oo; y += Math.sin(n) * oo;
+    const ux = Math.cos(ang), uy = Math.sin(ang), half = m.s / 2; let g = 0, h = 0;
+    while (g < m.s && ink(x + ux * (g + 1), y + uy * (g + 1))) g++; while (h < m.s && ink(x - ux * (h + 1), y - uy * (h + 1))) h++;
+    if (g < half && h >= half) { x -= ux * (half - g); y -= uy * (half - g); } else if (h < half && g >= half) { x += ux * (half - h); y += uy * (half - h); }
+    return [x, y, m.s, ang];
   };
-  const fit = ([x, y, w, h, r = 0]) => {
-    if (!ink || inside(x, y, w, h, r)) return [x, y];
-    for (let rad = 2; rad <= 90; rad += 2) for (let s = 0; s < 360; s += 10) {
-      const nx = x + rad * Math.cos(s * Math.PI / 180), ny = y + rad * Math.sin(s * Math.PI / 180);
-      if (inside(nx, ny, w, h, r)) return [nx, ny];
-    }
-    return [x, y];
-  };
-  const draw = () => sq.forEach((e, j) => { const [w, h, r = 0] = S[i][j].slice(2); const [x, y] = fit(S[i][j]); e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-origin:0 0;transform:rotate(${r}deg)`; });
-  draw(); el.onclick = () => { i = (i + 1) % 3; draw(); };
-  document.fonts.ready.then(() => { try { readInk(); } catch (e) { ink = null; } draw(); });
-  addEventListener('resize', () => { try { readInk(); } catch (e) {} draw(); });
+  const at = (pts, p) => { const seg = []; let L = 0;
+    for (let n = 1; n < pts.length; n++) { const l = Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]); seg.push(l); L += l; }
+    let want = p * L;
+    for (let n = 0; n < seg.length; n++) { if (want <= seg[n] || n === seg.length - 1) { const q = Math.min(1, want / seg[n]), A = pts[n], B = pts[n + 1];
+      return [A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, Math.atan2(B[1] - A[1], B[0] - A[0])]; } want -= seg[n]; } };
+  const draw = p => { if (!ink) return;
+    sq.forEach((e, j) => { const [px, py, a0] = at(PATH[j], p), [x, y, t, a] = snap(j, px, py, a0), s = t + 1;
+      e.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;transition:none;transform-origin:50% 50%;transform:rotate(${a}rad)`; }); };
+  const prog = () => { if (still) return .5; const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * .8))); };
+  let tick = false; const upd = () => { tick = false; draw(prog()); };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  const init = () => { try { readInk(); const [px, py] = PATH[3][0]; T = run(px, py + 120, 0)[0]; } catch (e) { ink = null; } upd(); };
+  document.fonts.ready.then(init); addEventListener('resize', init);
 }
 // 02 첫 화면 글자
 const h2 = document.querySelector('[data-hero2]');
